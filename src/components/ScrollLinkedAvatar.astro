@@ -15,7 +15,7 @@ import myPhoto from "/public/photo.webp";
     height="288"
     loading="eager"
     densities={[1, 2]}
-    class="size-full object-cover object-center shadow-2xl shadow-zinc-900/20 dark:shadow-black/40"
+    class="size-full rounded-[inherit] object-cover object-center shadow-2xl shadow-zinc-900/20 dark:shadow-black/40"
   />
 </div>
 
@@ -121,7 +121,6 @@ import myPhoto from "/public/photo.webp";
     avatar.style.height = `${AVATAR_BASE_SIZE}px`;
     avatar.style.transformOrigin = "top left";
     avatar.style.transition = "none";
-    avatar.style.overflow = "hidden";
     avatar.style.willChange = "transform, opacity";
 
     measure();

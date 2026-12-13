@@ -162,7 +162,7 @@ const structuredData = {
     <title>{title}</title>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body class:list={[{ "holiday-season": showHolidayEffects }]}>
     <Background />
     {showHolidayEffects && <Snowfall />}
     <Header />
@@ -235,16 +235,33 @@ const structuredData = {
     text-wrap: pretty;
   }
 
+  .holiday-season :is(#scroll-linked-avatar, #hero-avatar-anchor, #header-avatar-anchor)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: 49%;
+    aspect-ratio: 410 / 285;
+    left: 21%;
+    top: -15%;
+    background:
+      radial-gradient(ellipse 2% 12% at 73% 48%, #fff5c8, transparent),
+      radial-gradient(ellipse 8% 3% at 73% 48%, #fff5c8, transparent),
+      url("/TheresaKnott_Santa_Hat.svg") center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 20%));
+  }
+
   #hero-avatar-fallback,
   #header-avatar-fallback {
     transition: opacity 180ms ease;
   }
 
-  #header-avatar-fallback {
+  #header-avatar-fallback,
+  .holiday-season #header-avatar-anchor::after {
     opacity: 0;
     visibility: hidden;
   }
 
+  .scroll-avatar-ready .holiday-season #hero-avatar-anchor::after,
   .scroll-avatar-ready #hero-avatar-fallback,
   .scroll-avatar-ready #header-avatar-fallback {
     opacity: 0;
@@ -261,7 +278,8 @@ const structuredData = {
       transition: none;
     }
 
-    #header-avatar-fallback {
+    #header-avatar-fallback,
+    .holiday-season #header-avatar-anchor::after {
       opacity: 1;
       visibility: visible;
     }

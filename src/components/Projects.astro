@@ -2,48 +2,12 @@
 import Image from "astro/components/Image.astro";
 import DesktopIcon from "../icons/DesktopIcon.astro";
 import GitHubIcon from "../icons/GitHubIcon.astro";
+import { env as bindings } from "cloudflare:workers";
 import { env } from "../lib/env";
+import { fetchPinnedRepos, type Project } from "../lib/github-projects";
 
-const { githubToken: GITHUB_TOKEN, githubUrl: GITHUB_URL } = env;
 const GITHUB_USERNAME = "mikeldev0";
-const MAX_PROJECTS = 6;
 const INITIAL_VISIBLE_PROJECTS = 3;
-
-interface Project {
-  title: string;
-  description: string;
-  link?: string;
-  github?: string;
-  image?: string;
-  tags: Tag[];
-}
-
-interface Tag {
-  name: string;
-}
-
-interface GitHubRepository {
-  name: string;
-  nameWithOwner: string;
-  description: string | null;
-  url: string;
-  homepageUrl: string | null;
-  openGraphImageUrl: string | null;
-  languages: {
-    nodes: Tag[];
-  };
-}
-
-interface GitHubPinnedReposResponse {
-  data?: {
-    user?: {
-      pinnedItems?: {
-        nodes?: Array<GitHubRepository | null>;
-      };
-    };
-  };
-  errors?: unknown[];
-}
 
 const TAG = {
   JAVA: { name: "Java" },
@@ -100,89 +64,12 @@ const STATIC_PROJECTS: Project[] = [
   },
 ];
 
-const pinnedReposQuery = `
-  query PortfolioPinnedRepos($login: String!, $first: Int!) {
-    user(login: $login) {
-      pinnedItems(first: $first, types: REPOSITORY) {
-        nodes {
-          ... on Repository {
-            name
-            nameWithOwner
-            description
-            url
-            homepageUrl
-            openGraphImageUrl
-            languages(first: 4, orderBy: { field: SIZE, direction: DESC }) {
-              nodes {
-                name
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-const SHORT_LINKS: Record<string, string> = {
-  "mikeldev0/proyectosJS": "https://m.mikeldev.com/proyectos",
-  "mikeldev0/woofandwork": "https://m.mikeldev.com/woofandwork",
-  "mikeldev0/WebLLM-local": "https://m.mikeldev.com/chat",
-};
-
-function normalizeRepository(repo: GitHubRepository): Project {
-  return {
-    title: repo.name,
-    description: repo.description || repo.nameWithOwner,
-    github: repo.url,
-    link: SHORT_LINKS[repo.nameWithOwner] ?? (repo.homepageUrl || undefined),
-    image: repo.openGraphImageUrl || undefined,
-    tags: repo.languages.nodes.filter((tag) => Boolean(tag.name)),
-  };
-}
-
-async function fetchPinnedRepos(username: string, first = MAX_PROJECTS): Promise<Project[]> {
-  if (!GITHUB_TOKEN) return [];
-
-  try {
-    const response = await fetch(GITHUB_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${GITHUB_TOKEN}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        query: pinnedReposQuery,
-        variables: {
-          login: username,
-          first,
-        },
-      }),
-    });
-
-    if (!response.ok) return [];
-
-    const data = (await response.json()) as GitHubPinnedReposResponse;
-    if (data.errors) return [];
-
-    return (data.data?.user?.pinnedItems?.nodes ?? [])
-      .filter((repo): repo is GitHubRepository => Boolean(repo))
-      .map(normalizeRepository);
-  } catch {
-    return [];
-  }
-}
-
-let PROJECTS: Project[] = STATIC_PROJECTS;
-
-try {
-  const githubProjects = await fetchPinnedRepos(GITHUB_USERNAME);
-  if (githubProjects && githubProjects.length > 0) {
-    PROJECTS = githubProjects;
-  }
-} catch {
-  // Silently fallback
-}
+const pins = await fetchPinnedRepos(
+  GITHUB_USERNAME,
+  bindings.GITHUB_TOKEN ?? env.githubToken,
+  bindings.GITHUB_URL ?? env.githubUrl
+);
+const PROJECTS = pins.length ? pins : STATIC_PROJECTS;
 
 const getRepositoryUrl = (github?: string) => {
   if (!github) return undefined;

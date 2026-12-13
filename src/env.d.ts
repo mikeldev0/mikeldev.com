@@ -11,6 +11,8 @@ interface ImportMeta {
 
 declare module "cloudflare:workers" {
   export const env: {
+    GITHUB_TOKEN?: string;
+    GITHUB_URL?: string;
     PROFILE_RATE_LIMITER: {
       limit(options: { key: string }): Promise<{ success: boolean }>;
     };

@@ -1,0 +1,109 @@
+export interface Project {
+  title: string;
+  description: string;
+  link?: string;
+  github?: string;
+  image?: string;
+  tags: Tag[];
+}
+
+interface Tag {
+  name: string;
+}
+
+interface GitHubRepository {
+  name: string;
+  nameWithOwner: string;
+  isPrivate: boolean;
+  description: string | null;
+  url: string;
+  homepageUrl: string | null;
+  openGraphImageUrl: string | null;
+  languages?: {
+    nodes: (Tag | null)[] | null;
+  } | null;
+}
+
+interface GitHubPinnedReposResponse {
+  data?: {
+    user?: {
+      pinnedItems?: {
+        nodes?: Array<GitHubRepository | null>;
+      };
+    };
+  };
+}
+
+const pinnedReposQuery = `
+  query PortfolioPinnedRepos($login: String!, $first: Int!) {
+    user(login: $login) {
+      pinnedItems(first: $first, types: REPOSITORY) {
+        nodes {
+          ... on Repository {
+            name
+            nameWithOwner
+            isPrivate
+            description
+            url
+            homepageUrl
+            openGraphImageUrl
+            languages(first: 4, orderBy: { field: SIZE, direction: DESC }) {
+              nodes {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+const SHORT_LINKS: Record<string, string> = {
+  "mikeldev0/proyectosJS": "https://m.mikeldev.com/proyectos",
+  "mikeldev0/woofandwork": "https://m.mikeldev.com/woofandwork",
+  "mikeldev0/WebLLM-local": "https://m.mikeldev.com/chat",
+};
+
+function normalizeRepository(repo: GitHubRepository): Project {
+  return {
+    title: repo.name,
+    description: repo.description || repo.nameWithOwner,
+    github: repo.url,
+    link: SHORT_LINKS[repo.nameWithOwner] ?? (repo.homepageUrl || undefined),
+    image: repo.openGraphImageUrl || undefined,
+    tags: (repo.languages?.nodes ?? []).filter((tag): tag is Tag => Boolean(tag?.name)),
+  };
+}
+
+export async function fetchPinnedRepos(
+  login: string,
+  token: string,
+  endpoint: string
+): Promise<Project[]> {
+  if (!token) return [];
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "User-Agent": "mikeldev.com",
+      },
+      body: JSON.stringify({ query: pinnedReposQuery, variables: { login, first: 6 } }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return [];
+
+    // GraphQL can return valid pins alongside field-level errors.
+    const { data } = (await response.json()) as GitHubPinnedReposResponse;
+    return (data?.user?.pinnedItems?.nodes ?? [])
+      .filter((repo): repo is GitHubRepository =>
+        Boolean(repo?.name && repo.url && !repo.isPrivate)
+      )
+      .map(normalizeRepository);
+  } catch {
+    return [];
+  }
+}

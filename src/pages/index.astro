@@ -325,7 +325,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
     if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
 
     const revealTargets = [
-      ...document.querySelectorAll<HTMLElement>("main > .section:not(:first-child), footer"),
+      ...document.querySelectorAll<HTMLElement>("main > .section:not(:first-child)"),
     ];
 
     if (!revealTargets.length) return;
@@ -410,14 +410,12 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
     transform: translateY(0.35em);
   }
 
-  :global(html.page-motion-armed main > .section:not(:first-child)),
-  :global(html.page-motion-armed footer) {
+  :global(html.page-motion-armed main > .section:not(:first-child)) {
     opacity: 0;
     transform: translateY(24px);
   }
 
-  :global(html.page-motion-armed main > .section.motion-visible),
-  :global(html.page-motion-armed footer.motion-visible) {
+  :global(html.page-motion-armed main > .section.motion-visible) {
     opacity: 1;
     transform: none;
   }
@@ -458,8 +456,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
     }
 
     #main-header,
-    main > .section,
-    footer {
+    main > .section {
       opacity: 1 !important;
       transform: none !important;
     }

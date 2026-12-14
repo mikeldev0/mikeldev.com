@@ -3,7 +3,6 @@ import es from "@public/locales/es.json";
 import Image from "astro/components/Image.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import LanguageSelector from "./LanguageSelector.astro";
-import CloseMenuIcon from "../icons/CloseMenuIcon.astro";
 import myPhoto from "/public/photo.webp";
 
 const { showHolidayEffects = false } = Astro.props;
@@ -104,19 +103,23 @@ const navItems = [
         <div class="w-px h-4 bg-[var(--border)]"></div>
         <LanguageSelector />
       </div>
-      <button
-        id="burger-btn"
-        aria-controls="mobile-nav"
-        aria-haspopup="dialog"
-        aria-label="Abrir menú"
-        class="lg:hidden p-2.5 -mr-2.5 text-[var(--ink)] hover:text-[var(--primary)] transition-colors"
-      >
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
+      <div id="burger-home" class="size-11 -mr-2.5 lg:hidden">
+        <button
+          id="burger-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-haspopup="dialog"
+          aria-label="Abrir menú"
+          class="grid size-11 place-items-center rounded-md text-[var(--ink)] hover:text-[var(--primary)] transition-colors"
+        >
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -126,26 +129,22 @@ const navItems = [
   id="mobile-nav"
   class="fixed inset-0 m-0 h-full w-full max-h-none max-w-none open:flex flex-col items-center justify-center px-6"
 >
-  <button
-    id="close-mobile-nav"
-    aria-label="Cerrar menú"
-    class="absolute top-8 right-8 p-2 text-[var(--ink)] hover:text-[var(--primary)]"
-  >
-    <CloseMenuIcon class="size-8" />
-  </button>
-
-  <div class="flex flex-col gap-y-12 items-center">
-    {
-      navItems.map((link) => (
-        <a
-          class="mobile-nav-link max-w-full text-center text-4xl font-bold tracking-tighter text-[var(--ink)] hover:text-[var(--primary)] transition-colors sm:text-5xl"
-          href={link.url}
-          data-i18n={link.key}
-        >
-          {link.title}
-        </a>
-      ))
-    }
+  <div id="burger-open" class="absolute right-8 top-8 z-10"></div>
+  <div class="menu-surface absolute inset-0 flex overflow-y-auto px-6 pb-8 pt-24">
+    <div class="m-auto flex w-full flex-col items-center gap-y-8 sm:gap-y-12">
+      {
+        navItems.map((link) => (
+          <a
+            class="mobile-nav-link max-w-full text-center text-4xl font-bold tracking-tighter text-[var(--ink)] hover:text-[var(--primary)] transition-colors sm:text-5xl"
+            href={link.url}
+            data-i18n={link.key}
+          >
+            {link.title}
+          </a>
+        ))
+      }
+      <div id="mobile-snow-slot"></div>
+    </div>
   </div>
 </dialog>
 
@@ -158,35 +157,69 @@ const navItems = [
     stroke: var(--ink);
   }
 
-  dialog {
+  .menu-surface {
     background: var(--bg);
   }
 
-  dialog[data-pointer-open] #close-mobile-nav:focus {
-    outline: none;
-  }
-
+  dialog,
   dialog::backdrop {
     background: transparent;
   }
 
+  dialog[data-pointer-open] #burger-btn:focus {
+    outline: none;
+  }
+
+  #burger-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  #burger-btn line {
+    transform-origin: 12px 12px;
+  }
+  #burger-btn[aria-expanded="true"] line:first-child {
+    transform: rotate(45deg) translateY(5px);
+  }
+  #burger-btn[aria-expanded="true"] line:nth-child(2) {
+    opacity: 0;
+  }
+  #burger-btn[aria-expanded="true"] line:last-child {
+    transform: rotate(-45deg) translateY(-5px);
+  }
+
+  @media (width < 1024px) {
+    #main-header #holiday-snow-toggle {
+      display: none;
+    }
+  }
+
+  #mobile-snow-slot:empty {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    dialog {
-      clip-path: inset(0);
+    #burger-btn line {
       transition:
-        clip-path 380ms cubic-bezier(0.33, 1, 0.68, 1),
+        transform 230ms ease-out,
+        opacity 150ms ease-out;
+    }
+    dialog {
+      transition:
         display 380ms allow-discrete,
         overlay 380ms allow-discrete;
     }
-
-    dialog:not([open]) {
-      clip-path: inset(0 0 100% 0);
+    .menu-surface {
+      transition: clip-path 380ms cubic-bezier(0.33, 1, 0.68, 1);
+      clip-path: inset(0);
+    }
+    dialog:not([open]) .menu-surface {
+      clip-path: inset(0 0 100%);
       pointer-events: none;
     }
-
     @starting-style {
-      dialog[open] {
-        clip-path: inset(0 0 100% 0);
+      dialog[open] .menu-surface {
+        clip-path: inset(0 0 100%);
       }
     }
   }
@@ -215,20 +248,60 @@ const navItems = [
   const menu = document.querySelector<HTMLDialogElement>("#mobile-nav");
   const header = document.getElementById("main-header");
 
-  document.getElementById("burger-btn")?.addEventListener("click", (event) => {
-    menu?.toggleAttribute("data-pointer-open", event.detail > 0);
-    menu?.showModal();
+  const burger = document.querySelector<HTMLButtonElement>("#burger-btn");
+  const home = document.getElementById("burger-home");
+  const openSlot = document.getElementById("burger-open");
+  const snow = document.getElementById("holiday-snow-toggle");
+  const snowHome = snow?.parentElement;
+  const snowNext = snow?.nextSibling;
+  const snowSlot = document.getElementById("mobile-snow-slot");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let movement: Animation | undefined;
+
+  function moveButton(slot: HTMLElement, open: boolean) {
+    if (!burger) return;
+    const before = burger.getBoundingClientRect();
+    movement?.cancel();
+    slot.append(burger);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    const after = burger.getBoundingClientRect();
+    if (!reducedMotion.matches && before.width && after.width) {
+      movement = burger.animate(
+        [
+          { transform: `translate(${before.x - after.x}px, ${before.y - after.y}px)` },
+          { transform: "none" },
+        ],
+        { duration: 230, easing: "cubic-bezier(.22, 1, .36, 1)" }
+      );
+    }
+    burger.focus({ preventScroll: true });
+  }
+  function closeMenu() {
+    if (!menu?.open || !home) return;
+    moveButton(home, false);
+    menu.close();
+    if (snow) snowHome?.insertBefore(snow, snowNext ?? null);
+    burger?.focus({ preventScroll: true });
+  }
+  burger?.addEventListener("click", (event) => {
+    if (!menu || !openSlot) return;
+    if (menu.open) return closeMenu();
+    menu.toggleAttribute("data-pointer-open", event.detail > 0);
+    menu.showModal();
+    moveButton(openSlot, true);
+    if (snow) snowSlot?.append(snow);
   });
   menu?.addEventListener("keydown", () => menu.removeAttribute("data-pointer-open"));
-  document.getElementById("close-mobile-nav")?.addEventListener("blur", () => {
-    menu?.removeAttribute("data-pointer-open");
+  menu?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeMenu();
   });
   menu?.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("a, #close-mobile-nav"))
-      menu.close();
+    if (event.target instanceof Element && event.target.closest("a")) closeMenu();
   });
   matchMedia("(min-width: 1024px)").addEventListener("change", ({ matches }) => {
-    if (matches) menu?.close();
+    if (matches) closeMenu();
   });
 
   let compact = false;

@@ -13,3 +13,7 @@ declare module "cloudflare:workers" {
     };
   };
 }
+
+interface Window {
+  t?: (key: string) => string;
+}

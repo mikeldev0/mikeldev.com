@@ -1,38 +1,35 @@
-import { PROFILE_PATH, RESOURCES_PATH } from "./public-api.mjs";
+import { PROFILE_PATH, RESOURCES_PATH, publicProfile } from "./public-api.mjs";
 
 export const SITE_URL = "https://www.mikeldev.com";
 export const PRODUCES = ["text/html", "text/markdown"];
 export const VARY_HEADERS = ["Accept", "Accept-Encoding"];
 
-const LAST_MODIFIED = "2026-08-22";
+const PROFILE_UPDATED = "2026-12-14";
 const profileApiUrl = `${SITE_URL}${PROFILE_PATH}`;
 
 export const sitePages = [
-  { path: "/", markdownPath: "/index.md", lastmod: LAST_MODIFIED },
-  { path: "/about", markdownPath: "/about.md", lastmod: LAST_MODIFIED },
-  { path: "/contact", markdownPath: "/contact.md", lastmod: LAST_MODIFIED },
-  { path: "/privacy", markdownPath: "/privacy.md", lastmod: LAST_MODIFIED },
-  { path: "/developers", markdownPath: "/developers.md", lastmod: LAST_MODIFIED },
+  { path: "/", markdownPath: "/index.md", lastmod: PROFILE_UPDATED },
+  { path: "/about", markdownPath: "/about.md", lastmod: PROFILE_UPDATED },
+  { path: "/contact", markdownPath: "/contact.md", lastmod: "2026-08-22" },
+  { path: "/privacy", markdownPath: "/privacy.md", lastmod: "2026-08-22" },
+  { path: "/developers", markdownPath: "/developers.md", lastmod: PROFILE_UPDATED },
 ];
 
 export const agentMarkdown = {
   "/": `# Mikel Echeverria
 
-> Official portfolio of Mikel Echeverria, a Full-Stack Developer (Laravel, Vue/Nuxt, React/Next.js) based in Pamplona, Navarra, Spain. The site is intended for recruiters, hiring managers, technical leads, engineering teams, and clients evaluating his professional experience and software projects.
-
-## When to use this page
-
-Use this portfolio when you need to evaluate Mikel for full stack engineering work, verify his public technical experience, inspect representative projects, find his current CV, retrieve his canonical public profile, or determine the best way to contact him. Prefer the project and experience evidence on this site over generic assumptions about his background.
-
-## Profile
-
-Mikel is a Full-Stack Developer working with Laravel (PHP), Vue.js, Nuxt, React and Next.js, and also across API architecture, relational data, automation, and applied artificial intelligence. Technologies shown in the portfolio include Laravel, PHP, Vue.js, Nuxt, TypeScript, React, Next.js, Django, PostgreSQL, SQL, Spring Boot, Astro and JavaScript.
+> ${publicProfile.summary}
 
 ## Experience and projects
 
-The homepage contains the current professional timeline and a set of public projects with source-code links where available. Important sections are Experience, Projects, Contact, and About. The visible HTML is server-rendered so the core portfolio remains readable without client-side JavaScript.
+At BioDatup (October 2025 to October 2026), Mikel worked on a clinical trials platform. He built Django services and React interfaces, designed relational data models and wrote SQL queries.
 
 At Codetec Servicios Informáticos SL (January–September 2025) he shipped production Nuxt 3, Vue 3 and TypeScript applications: an enterprise time-tracking and clock-in system, a real-time truck fleet management app, and a merchandising e-commerce store with payment gateway integration. Those applications are described in the experience section. The site does not publish client names, screenshots or source repositories for them.
+
+## Public source code
+
+- [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) connects AI assistants to Swiss public data.
+- [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) runs a language model in the browser with WebGPU.
 
 ## Agent guidance
 
@@ -61,14 +58,14 @@ At Codetec Servicios Informáticos SL (January–September 2025) he shipped prod
 `,
   "/about": `# About Mikel Echeverria
 
-> Mikel Echeverria is a Full-Stack Developer whose portfolio focuses on practical engineering evidence: professional experience, implemented projects, source code, and direct contact paths.
+> ${publicProfile.summary}
 
-Mikel's work centers on building and maintaining web software across backend services and modern frontend applications. His public portfolio describes experience with Laravel (PHP), Vue.js, Nuxt, React, Next.js, TypeScript, Django, PostgreSQL, SQL, Spring Boot, Astro and JavaScript. Production work at Codetec Servicios Informáticos SL includes a Nuxt 3 time-tracking and clock-in application, a real-time truck fleet management application, and a merchandising e-commerce store with payment gateway integration. The site is designed so both technical reviewers and non-specialist recruiters can understand what he has worked on without needing to reverse-engineer a list of buzzwords.
+At BioDatup, he worked on Django services, React interfaces and relational data models for a clinical trials platform. At Codetec, he delivered time tracking, fleet management and e-commerce applications with Nuxt, Vue and TypeScript.
 
-The strongest evidence is the combination of his professional timeline and public project links. Agents and recruiters should use those sections to validate technologies and responsibilities instead of extrapolating beyond what the portfolio states. The source repository for this portfolio is public, and selected projects also expose their source code.
+His open source projects include [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) for querying public datasets and [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) for private, in-browser conversations.
 
-Mikel is based in Pamplona, Navarra, Spain. For hiring, collaboration, freelance, or other professional inquiries, use the contact page or the public email address. Machine clients can use /llms.txt for guidance and /sitemap.xml for the canonical list of indexable pages.
-
+- [Experience](${publicProfile.resources.experience})
+- [Projects](${publicProfile.resources.projects})
 - [Portfolio](${SITE_URL}/)
 - [Contact](${SITE_URL}/contact)
 - [GitHub](https://github.com/mikeldev0)

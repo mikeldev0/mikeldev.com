@@ -1,5 +1,7 @@
 ---
 import "@/tailwind.css";
+import { publicProfile } from "@/lib/public-api.mjs";
+import { SITE_URL as siteUrl } from "@/lib/agent-readiness.mjs";
 import "@fontsource-variable/onest";
 import Background from "../components/Background.astro";
 import Header from "../components/Header.astro";
@@ -25,63 +27,69 @@ const {
 } = Astro.props;
 const { enableHolidayEffects } = env;
 const showHolidayEffects = enableHolidayEffects && isWithinHolidaySeason();
-const siteUrl = "https://www.mikeldev.com";
 const canonicalUrl = canonicalPath ? new URL(canonicalPath, siteUrl).toString() : null;
 const markdownUrl = markdownPath ? new URL(markdownPath, siteUrl).toString() : null;
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
-const postalAddress = {
-  "@type": "PostalAddress",
-  addressLocality: "Pamplona",
-  addressRegion: "Navarra",
-  addressCountry: "ES",
-};
-const socialProfiles = [
-  "https://github.com/mikeldev0",
-  "https://www.linkedin.com/in/mikel-echeverria",
-  "https://x.com/mikelecheve",
-];
+const { name, email, location, resources } = publicProfile;
+const isProfilePage = canonicalPath === "/" || canonicalPath === "/about";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
       "@id": personId,
-      name: "Mikel Echeverria",
+      name,
       alternateName: ["mikeldev", "mikeldev0"],
-      jobTitle: "Full-Stack Developer",
+      jobTitle: publicProfile.role,
       url: `${siteUrl}/`,
       image: `${siteUrl}/photo.webp`,
-      email: "mikel@mikeldev.com",
-      address: postalAddress,
+      email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: location.city,
+        addressRegion: location.region,
+        addressCountry: location.country,
+      },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "professional inquiries",
-        email: "mikel@mikeldev.com",
+        email,
         availableLanguage: ["Spanish", "English"],
       },
       knowsAbout: [
-        "Full stack development",
-        "Laravel",
-        "PHP",
-        "Vue.js",
-        "Nuxt",
+        "Backend engineering",
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "REST APIs",
+        "PostgreSQL",
+        "TypeScript",
         "React",
         "Next.js",
-        "TypeScript",
-        "Backend engineering",
-        "API architecture",
-        "Django",
-        "Astro",
-        "Spring Boot",
-        "SQL",
-        "Artificial intelligence",
+        "Vue.js",
+        "Nuxt",
+        "Developer tooling",
         "Automation",
+        "Local AI",
       ],
-      sameAs: socialProfiles,
-      description:
-        "Desarrollador Full Stack en Pamplona, España. Laravel, Vue/Nuxt y React/Next.js, con experiencia en aplicaciones de producción, APIs y sistemas web.",
+      sameAs: [resources.github, resources.linkedin, resources.x],
+      description: publicProfile.summary,
     },
+    ...(isProfilePage
+      ? [
+          {
+            "@type": "ProfilePage",
+            "@id": `${canonicalUrl}#profile`,
+            url: canonicalUrl,
+            name: title,
+            description,
+            inLanguage: "es",
+            mainEntity: { "@id": personId },
+            isPartOf: { "@id": websiteId },
+          },
+        ]
+      : []),
     {
       "@type": "WebSite",
       "@id": websiteId,
@@ -107,12 +115,7 @@ const structuredData = {
     <meta name="generator" content={Astro.generator} />
     <meta name="application-name" content="mikeldev" />
     <meta name="robots" content={robots} />
-    <meta name="title" content={title} />
-    <meta
-      name="keywords"
-      content="Mikel Echeverria, mikeldev, Full-Stack Developer, Desarrollador Full Stack, Laravel, PHP, Vue.js, Nuxt, React, Next.js, TypeScript, desarrollador full stack Pamplona, Django, Astro, Spring Boot"
-    />
-    <meta name="author" content="Mikel Echeverria" />
+    <meta name="author" content={name} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     <link rel="describedby" href="/llms.txt" />
@@ -121,15 +124,6 @@ const structuredData = {
       href="/openapi.json"
       type="application/vnd.oai.openapi+json;version=3.1"
     />
-    {
-      canonicalPath === "/" && (
-        <>
-          <link rel="alternate" hreflang="es" href={`${siteUrl}/`} />
-          <link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
-          <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
-        </>
-      )
-    }
     <meta name="theme-color" content="#faf8f5" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -149,17 +143,19 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteUrl}/photo.webp`} />
+    <meta property="og:image:alt" content={name} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="mikeldev" />
     <meta property="og:locale" content="es_ES" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteUrl}/photo.webp`} />
 
+    <meta name="twitter:image:alt" content={name} />
     <title>{title}</title>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>

@@ -211,6 +211,21 @@ check(
   "public profile API payload"
 );
 
+const jsonLd = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+const graph = jsonLd ? JSON.parse(jsonLd[1])["@graph"] : [];
+const person = graph.find((node) => node["@type"] === "Person");
+const page = graph.find((node) => node["@type"] === "ProfilePage");
+check(
+  Boolean(person?.["@id"]) && page?.mainEntity?.["@id"] === person["@id"],
+  "ProfilePage identifies the portfolio owner"
+);
+check(
+  person?.jobTitle === profile.data?.role &&
+    person?.description === profile.data?.summary &&
+    markdown.includes(profile.data?.summary),
+  "JSON-LD, Markdown and public API describe the same profile"
+);
+
 const resourcesResponse = await representation("/api/v1/resources", "application/json");
 const resources = await resourcesResponse.json();
 check(

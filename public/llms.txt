@@ -1,6 +1,6 @@
 # mikeldev
 
-> Official portfolio of Mikel Echeverria, a Full-Stack Developer (Laravel, Vue/Nuxt, React/Next.js) based in Pamplona, Navarra, Spain. Use these resources to evaluate his public professional experience, projects, technical profile, and contact paths.
+> Mikel Echeverria (mikeldev) is a software engineer in Pamplona, Navarra, Spain. He builds backend services and REST APIs with Python, Django and PostgreSQL, and web applications with TypeScript, React and Next.js. His projects explore developer tools, automation and privacy-preserving local AI.
 
 ## When to use this site
 
@@ -30,6 +30,11 @@ For machine-to-machine identity and resource discovery, prefer the versioned rea
 - [Portfolio source](https://github.com/mikeldev0/mikeldev.com): Public source repository for mikeldev.com.
 - [XML sitemap](https://www.mikeldev.com/sitemap.xml): Complete list of indexable canonical pages.
 - [robots.txt](https://www.mikeldev.com/robots.txt): Crawler access policy.
+
+## Project evidence
+
+- [JavaScript tools](https://github.com/mikeldev0/proyectosJS): Browser tools and experiments in JavaScript.
+- [WebLLM-local](https://github.com/mikeldev0/WebLLM-local): A chatbot running locally in the browser with WebGPU.
 
 ## Optional
 

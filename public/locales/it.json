@@ -10,12 +10,8 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Sviluppatore Full-Stack — Laravel · Vue/Nuxt · React/Next.js",
-    "skillsLabel": "Competenze tecniche",
-    "signalBackend": "Backend Architecture",
-    "signalFullStack": "Full Stack Delivery",
-    "signalAi": "AI & Automation",
-    "signalData": "Data Engineering"
+    "description": "Ingegnere del software specializzato in backend e applicazioni web",
+    "skillsLabel": "Competenze tecniche"
   },
   "chat": {
     "launcher": "Chiedimi",
@@ -41,7 +37,7 @@
     "about": "Chi sono"
   },
   "about": {
-    "content": "Sono <strong>Mikel Echeverria</strong>, <strong>sviluppatore full-stack</strong>. Unisco il rigore tecnico a una comunicazione efficace per costruire sistemi scalabili end-to-end. Inoltre, esploro continuamente l'<strong>Intelligenza Artificiale</strong> e i <strong>modelli generativi</strong> per sviluppare soluzioni robuste che ottimizzano i processi e offrono un valore reale."
+    "content": "Sono <strong>Mikel Echeverria</strong>, ingegnere del software a Pamplona, in Spagna. Progetto <strong>API con Python e Django</strong> e sviluppo applicazioni web con React e Next.js. In BioDatup ho lavorato a una piattaforma per studi clinici. Nei miei progetti personali esploro l’automazione e l’uso dell’<strong>IA in locale</strong> per mantenere i dati sul dispositivo."
   },
   "experience": {
     "moreInfo": "Dettagli",

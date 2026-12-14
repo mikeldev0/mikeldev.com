@@ -20,7 +20,7 @@ export const publicProfile = {
     country: "ES",
   },
   summary:
-    "Mikel Echeverria is a software engineer based in Pamplona, Spain. He builds REST APIs with Python, Django REST Framework and PostgreSQL, and web applications with TypeScript, React and Next.js. His work includes clinical trial software at BioDatup, fleet management at Codetec, developer tools, automation and local AI.",
+    "Mikel Echeverria is a software engineer based in Pamplona, Spain. He builds REST APIs with Python, Django REST Framework and PostgreSQL, and web applications with TypeScript, React and Next.js. His work includes clinical trial software at BioDatup, fleet management at Codetec and local AI. He builds Model Context Protocol (MCP) tools for AI agents and designs workflows for public data retrieval and human review of simulated transfers.",
   url: "https://www.mikeldev.com/",
   email: "mikel@mikeldev.com",
   resources: {

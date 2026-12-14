@@ -10,7 +10,7 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Ingeniero de software especializado en backend y aplicaciones web",
+    "description": "Ingeniero de software especializado en backend, aplicaciones web y agentes de IA",
     "skillsLabel": "Stack técnico"
   },
   "chat": {
@@ -37,7 +37,7 @@
     "about": "Sobre mí"
   },
   "about": {
-    "content": "Soy <strong>Mikel Echeverria</strong>, ingeniero de software en Pamplona. Diseño <strong>APIs con Python y Django</strong> y desarrollo aplicaciones con React y Next.js. En BioDatup trabajé en una plataforma de ensayos clínicos. En mis proyectos propios exploro cómo automatizar tareas y usar <strong>IA local</strong> sin sacar los datos del dispositivo."
+    "content": "Soy <strong>Mikel Echeverria</strong>, ingeniero de software en Pamplona. Diseño <strong>APIs con Python y Django</strong> y desarrollo aplicaciones con React y Next.js. En BioDatup trabajé en una plataforma de ensayos clínicos. En mis proyectos conecto <strong>agentes de IA con herramientas mediante MCP</strong>. Diseño flujos de trabajo en los que el agente puede consultar datos y citar la fuente o proponer una acción para que una persona la revise."
   },
   "experience": {
     "moreInfo": "Más información",

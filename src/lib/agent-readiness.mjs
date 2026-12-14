@@ -28,7 +28,8 @@ At Codetec Servicios Informáticos SL (January–September 2025) he shipped prod
 
 ## Public source code
 
-- [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) connects AI assistants to Swiss public data.
+- [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) lets an agent find a public data source, query it and cite the source in its answer.
+- [Bank Assistant](https://github.com/mikeldev0/bank-assistant) lets an agent propose a simulated transfer and check its status. A person reviews the proposal and the backend handles authorization.
 - [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) runs a language model in the browser with WebGPU.
 
 ## Agent guidance
@@ -62,7 +63,7 @@ At Codetec Servicios Informáticos SL (January–September 2025) he shipped prod
 
 At BioDatup, he worked on Django services, React interfaces and relational data models for a clinical trials platform. At Codetec, he delivered time tracking, fleet management and e-commerce applications with Nuxt, Vue and TypeScript.
 
-His open source projects include [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) for querying public datasets and [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) for private, in-browser conversations.
+His open source projects include [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) for querying public datasets, [Bank Assistant](https://github.com/mikeldev0/bank-assistant) for human review of agent proposals and [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) for private, in-browser conversations.
 
 - [Experience](${publicProfile.resources.experience})
 - [Projects](${publicProfile.resources.projects})

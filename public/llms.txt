@@ -1,6 +1,6 @@
 # mikeldev
 
-> Mikel Echeverria (mikeldev) is a software engineer in Pamplona, Navarra, Spain. He builds backend services and REST APIs with Python, Django and PostgreSQL, and web applications with TypeScript, React and Next.js. His projects explore developer tools, automation and privacy-preserving local AI.
+> Mikel Echeverria (mikeldev) is a software engineer in Pamplona, Navarra, Spain. He builds backend services and REST APIs with Python, Django and PostgreSQL, and web applications with TypeScript, React and Next.js. He builds tools for AI agents, workflows with human review and privacy-preserving local AI.
 
 ## When to use this site
 
@@ -33,6 +33,8 @@ For machine-to-machine identity and resource discovery, prefer the versioned rea
 
 ## Project evidence
 
+- [Bank Assistant](https://github.com/mikeldev0/bank-assistant): An AI agent proposes simulated transfers for human review and can check their status.
+- [Agent workflows](https://www.mikeldev.com/about.md): Project examples covering public data retrieval, human review and local AI.
 - [JavaScript tools](https://github.com/mikeldev0/proyectosJS): Browser tools and experiments in JavaScript.
 - [WebLLM-local](https://github.com/mikeldev0/WebLLM-local): A chatbot running locally in the browser with WebGPU.
 

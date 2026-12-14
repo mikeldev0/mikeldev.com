@@ -10,7 +10,10 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Ingénieur logiciel spécialisé en backend, applications web et agents IA",
+    "role": "Développeur backend à Pampelune, Espagne",
+    "description": "Je développe des API et des applications web. Avec Swiss Open Data MCP, je donne aux agents IA accès aux données publiques suisses.",
+    "total": "ans de développement logiciel",
+    "professional": "à titre professionnel",
     "skillsLabel": "Compétences techniques"
   },
   "chat": {

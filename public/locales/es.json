@@ -10,7 +10,10 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Ingeniero de software especializado en backend, aplicaciones web y agentes de IA",
+    "role": "Desarrollador backend en Pamplona",
+    "description": "Creo APIs y aplicaciones web. En Swiss Open Data MCP conecto agentes de IA con datos públicos de Suiza.",
+    "total": "años desarrollando software",
+    "professional": "de ellos como profesional",
     "skillsLabel": "Stack técnico"
   },
   "chat": {

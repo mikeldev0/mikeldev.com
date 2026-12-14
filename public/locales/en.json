@@ -53,7 +53,7 @@
     "biodatup": {
       "date": "October 2025 - October 2026",
       "title": "Software Developer | Biodatup",
-      "description": "I led the development of a clinical trial platform. I designed the frontend and backend architecture, built the entire backend, and defined the data model and its relationships. I also led the frontend design. I built <strong>agentic AI workflows</strong> to automate clinical trial protocol analysis, validate extracted data and flag discrepancies for review. I also developed <strong>Django</strong> services and <strong>React</strong> interfaces and wrote SQL queries for clinical and product teams."
+      "description": "I led the development of a clinical trial platform from designing the frontend and backend architecture through deploying it to production. I designed and created the relational database and normalized its data model. I built the entire backend, led the frontend design, and integrated the two. I built <strong>agentic AI workflows</strong> to automate clinical trial protocol analysis, validate extracted data and flag discrepancies for review. I also developed <strong>Django</strong> services and <strong>React</strong> interfaces and wrote SQL queries for clinical and product teams."
     },
     "codetec": {
       "date": "January 2025 - September 2025",

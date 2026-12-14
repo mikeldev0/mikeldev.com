@@ -12,8 +12,7 @@
     "hello": "Mikel Echeverria",
     "role": "Backend developer in Pamplona, Spain",
     "description": "I build APIs and web applications. With Swiss Open Data MCP, I connect AI agents to public data from Switzerland.",
-    "total": "years building software",
-    "professional": "in professional roles",
+    "experience": "years building software",
     "skillsLabel": "Technical skills"
   },
   "chat": {

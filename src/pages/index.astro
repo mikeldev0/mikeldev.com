@@ -16,16 +16,12 @@ import Layout from "../layouts/Layout.astro";
 import LocalAiChat from "../components/LocalAiChat.astro";
 import myPhoto from "/public/photo.webp";
 
-const EXPERIENCE = [
-  { years: "5+", label: "total" },
-  { years: "3", label: "professional" },
-] as const;
 const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "PostgreSQL"];
 ---
 
 <Layout
   title={`${es.hero.hello} | ${es.hero.role}`}
-  description="Más de 5 años desarrollando software, 3 de ellos como profesional. Creo APIs con Python y Django, aplicaciones web con React y herramientas para agentes de IA."
+  description="Más de 5 años desarrollando software. Creo APIs con Python y Django, aplicaciones web con React y herramientas para agentes de IA."
 >
   <script is:inline>
     if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -95,21 +91,11 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
             {es.hero.description}
           </p>
           <p
-            class="grid grid-cols-2 gap-6 text-sm font-medium leading-snug text-[var(--ink-muted)] sm:flex sm:gap-12 sm:text-base"
+            class="flex items-center gap-3 text-base font-medium leading-snug text-[var(--ink-muted)] sm:text-lg"
             data-hero-fade="details"
           >
-            {
-              EXPERIENCE.map(({ years, label }) => (
-                <span class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-                  <strong class="text-4xl tracking-tight text-[var(--primary)] sm:text-5xl">
-                    {years}
-                  </strong>
-                  <span class="max-w-[15ch] text-balance" data-i18n={`hero.${label}`}>
-                    {es.hero[label]}
-                  </span>
-                </span>
-              ))
-            }
+            <strong class="text-4xl tracking-tight text-[var(--primary)] sm:text-5xl">5+</strong>
+            <span class="text-balance" data-i18n="hero.experience">{es.hero.experience}</span>
           </p>
           <div
             class="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-3"

@@ -42,13 +42,13 @@
     "about": "About me"
   },
   "about": {
-    "content": "I’m <strong>Mikel Echeverria</strong>, a software engineer based in Pamplona, Spain. I build <strong>APIs with Python and Django</strong> and web applications with React and Next.js. At BioDatup, I worked on a clinical trials platform. I connect <strong>AI agents to tools through MCP</strong>. I design workflows where agents can query data and cite their sources or propose an action for human review."
+    "content": "I’m <strong>Mikel Echeverria</strong>, a software engineer based in Pamplona, Spain. I build <strong>APIs with Python and Django</strong> and web applications with React and Next.js. At Biodatup, I worked on a clinical trials platform. I connect <strong>AI agents to tools through MCP</strong>. I design workflows where agents can query data and cite their sources or propose an action for human review."
   },
   "experience": {
     "moreInfo": "More information",
     "biodatup": {
       "date": "October 2025 - October 2026",
-      "title": "Software Developer | BioDatup",
+      "title": "Software Developer | Biodatup",
       "description": "I built <strong>agentic AI workflows</strong> to automate clinical trial protocol analysis, validate extracted data and flag discrepancies for review. I also developed <strong>Django</strong> services and <strong>React</strong> interfaces and designed relational data models and SQL queries for clinical and product teams."
     },
     "codetec": {

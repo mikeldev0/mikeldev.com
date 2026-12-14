@@ -87,19 +87,19 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
           data-project-extra={isInitiallyHidden ? "true" : undefined}
           hidden={isInitiallyHidden}
         >
-          <div class="project-media aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-[var(--border)] transition-all duration-500 group-hover:ring-[var(--ink)]">
+          <div class="project-media self-start w-full overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-[var(--border)] transition-all duration-500 group-hover:ring-[var(--ink)]">
             {image ? (
               <img
                 src={image}
                 alt={`Vista previa de ${title}`}
-                width="560"
-                height="350"
+                width="1200"
+                height="630"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             ) : (
-              <div class="h-full w-full flex items-center justify-center bg-gradient-to-br from-[oklch(0.98_0.002_60)] to-[oklch(0.94_0.005_60)] dark:from-[oklch(0.18_0_0)] dark:to-[oklch(0.14_0_0)]">
+              <div class="aspect-[16/10] w-full flex items-center justify-center bg-gradient-to-br from-[oklch(0.98_0.002_60)] to-[oklch(0.94_0.005_60)] dark:from-[oklch(0.18_0_0)] dark:to-[oklch(0.14_0_0)]">
                 <span class="text-[10px] font-black uppercase tracking-[0.4em] text-[var(--ink-muted)] opacity-20">
                   {title.substring(0, 2)}
                 </span>

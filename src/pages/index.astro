@@ -367,16 +367,21 @@ const SOCIAL_LINKS = [
       );
     };
 
-    window.addEventListener("languagechange", () => {
-      replayHeroMotion();
-    });
+    // Split the initial translation once. Later selections update text in place.
+    window.addEventListener("languagechange", () => heroTimeline?.progress(1));
 
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) replayHeroMotion();
     });
     window.addEventListener("pagehide", () => heroTimeline?.kill(), { once: true });
 
-    runHeroMotion();
+    window.addEventListener("DOMContentLoaded", async () => {
+      await Promise.race([
+        window.initialLanguage,
+        new Promise((resolve) => setTimeout(resolve, 750)),
+      ]);
+      runHeroMotion();
+    });
     initPageMotion();
   </script>
 </Layout>
@@ -396,6 +401,7 @@ const SOCIAL_LINKS = [
     filter: blur(16px);
   }
 
+  :global(html.hero-motion-armed #hero-motion [data-hero-split]:not(:has(.hero-word))),
   :global(html.hero-motion-armed #hero-motion .hero-word),
   :global(html.hero-motion-armed #hero-motion [data-hero-fade]) {
     opacity: 0;

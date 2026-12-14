@@ -94,10 +94,22 @@ const LANGUAGES = [
   });
 
   document.querySelectorAll<HTMLElement>(".languages-menu-option").forEach((option) => {
-    option.addEventListener("click", () => {
+    option.addEventListener("click", async () => {
+      const translate = document.getElementById("hero-motion") && window.loadLang;
+      if (translate) {
+        setOpen(false);
+        languageToggleBtn?.focus({ preventScroll: true });
+        try {
+          await translate(option.lang);
+        } catch {
+          return;
+        }
+        if (document.documentElement.lang !== option.lang) return;
+      }
+
       localStorage.setItem("lang", option.lang);
       localStorage.removeItem("language");
-      window.location.reload();
+      if (!translate) window.location.reload();
     });
   });
 </script>

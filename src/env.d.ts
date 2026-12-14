@@ -15,5 +15,7 @@ declare module "cloudflare:workers" {
 }
 
 interface Window {
+  initialLanguage?: Promise<void>;
+  loadLang?: (lang: string) => Promise<void>;
   t?: (key: string) => string;
 }

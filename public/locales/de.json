@@ -125,9 +125,7 @@
     "timelineASAP": "So bald wie möglich",
     "timeline1to3": "1–3 Monate",
     "timeline3to6": "3–6 Monate",
-    "timelineFlexible": "Flexibel"
-  },
-  "form": {
+    "timelineFlexible": "Flexibel",
     "errors": {
       "nameRequired": "Name ist erforderlich",
       "nameTooLong": "Name ist zu lang",

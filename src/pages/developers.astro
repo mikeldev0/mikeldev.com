@@ -38,20 +38,22 @@ import Layout from "../layouts/Layout.astro";
         El límite de peticiones se aplica con el binding nativo de Ratelimit (<code
           >PROFILE_RATE_LIMITER</code
         >, 120 solicitudes por cliente cada 60 segundos), declarado en <code>wrangler.jsonc</code> del
-        repositorio público. Las cabeceras
+        repositorio público. Las cabeceras{" "}
         <code>RateLimit-Policy</code> y <code>RateLimit</code> reflejan la cuota real aplicada por Workers
         en cada respuesta.
       </p>
       <h2 class="pt-4 text-2xl font-bold tracking-tight">Authentication and rate limits</h2>
       <p>
-        La API pública no requiere API key, OAuth ni otra autenticación. Limita
+        La API pública no requiere API key, OAuth ni otra autenticación. Limita{" "}
         <strong>120 solicitudes por cliente cada 60 segundos</strong> en el edge de Cloudflare. Las respuestas
         anuncian la cuota con <code>RateLimit-Policy</code> y <code>RateLimit</code>; cuando se
         agota, el endpoint devuelve <code>429</code> con <code>Retry-After</code> para que agentes y clientes
         puedan autorregular los reintentos.
       </p>
       <p>
-        El descubrimiento automático está disponible mediante <code>/.well-known/api-catalog</code>
+        El descubrimiento automático está disponible mediante <code>/.well-known/api-catalog</code>{
+          " "
+        }
         conforme a RFC 9727 y <code>/.well-known/ai-catalog.json</code> mediante AI Catalog/ARD 1.0. Para
         instrucciones de uso orientadas a agentes, consulta <code>/agents.md</code>.
       </p>
@@ -65,7 +67,7 @@ import Layout from "../layouts/Layout.astro";
         El formulario de contacto queda deliberadamente fuera de OpenAPI: es una vía para consultas
         humanas, no una superficie de mensajería automatizada. Para interoperabilidad automática usa
         el contrato OpenAPI, la representación Markdown de las páginas canónicas,
-        <a class="underline" href="/llms.txt">llms.txt</a> y el
+        <a class="underline" href="/llms.txt">llms.txt</a> y el{" "}
         <a class="underline" href="/sitemap.xml">sitemap</a>.
       </p>
       <h2 class="pt-4 text-2xl font-bold tracking-tight">Machine-readable mikeldev resources</h2>

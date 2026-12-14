@@ -5,6 +5,9 @@
     "about": "About me",
     "contact": "Contact"
   },
+  "holiday": {
+    "snow": "Holiday snowfall"
+  },
   "badge": {
     "available": "Available for work"
   },

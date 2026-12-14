@@ -1,9 +1,12 @@
 ---
+import es from "@public/locales/es.json";
 import Image from "astro/components/Image.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import LanguageSelector from "./LanguageSelector.astro";
 import CloseMenuIcon from "../icons/CloseMenuIcon.astro";
 import myPhoto from "/public/photo.webp";
+
+const { showHolidayEffects = false } = Astro.props;
 
 const navItems = [
   {
@@ -69,6 +72,35 @@ const navItems = [
     <div class="flex items-center gap-x-3 sm:gap-x-6" data-motion-header-item>
       <div class="flex items-center gap-x-4">
         <ThemeToggle />
+        {
+          showHolidayEffects && (
+            <button
+              hidden
+              id="holiday-snow-toggle"
+              type="button"
+              class="size-11 -mx-2 place-items-center rounded-md text-[var(--ink-muted)] hover:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] [&:not([hidden])]:grid"
+              aria-controls="holiday-snowfall"
+              aria-pressed="false"
+              aria-label={es.holiday.snow}
+              data-i18n-aria-label="holiday.snow"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93M9 5l3 3 3-3M5 9l3 3-3 3m4 4 3-3 3 3m4-10-3 3 3 3" />
+                <path class="snow-off-mark" d="m3 21 18-18" stroke-width="3" />
+              </svg>
+            </button>
+          )
+        }
         <div class="w-px h-4 bg-[var(--border)]"></div>
         <LanguageSelector />
       </div>
@@ -92,7 +124,7 @@ const navItems = [
 <dialog
   aria-label="Navegación"
   id="mobile-nav"
-  class="fixed inset-0 m-0 h-full w-full max-h-none max-w-none backdrop-blur-2xl open:flex flex-col items-center justify-center px-6"
+  class="fixed inset-0 m-0 h-full w-full max-h-none max-w-none open:flex flex-col items-center justify-center px-6"
 >
   <button
     id="close-mobile-nav"
@@ -118,8 +150,20 @@ const navItems = [
 </dialog>
 
 <style>
+  #holiday-snow-toggle[aria-pressed="true"] .snow-off-mark {
+    display: none;
+  }
+
+  #holiday-snow-toggle[aria-pressed="false"] .snow-off-mark {
+    stroke: var(--ink);
+  }
+
   dialog {
-    background: color-mix(in srgb, var(--bg) 98%, transparent);
+    background: var(--bg);
+  }
+
+  dialog[data-pointer-open] #close-mobile-nav:focus {
+    outline: none;
   }
 
   dialog::backdrop {
@@ -128,23 +172,21 @@ const navItems = [
 
   @media (prefers-reduced-motion: no-preference) {
     dialog {
+      clip-path: inset(0);
       transition:
-        opacity 500ms,
-        transform 500ms,
-        display 500ms allow-discrete,
-        overlay 500ms allow-discrete;
+        clip-path 380ms cubic-bezier(0.33, 1, 0.68, 1),
+        display 380ms allow-discrete,
+        overlay 380ms allow-discrete;
     }
 
     dialog:not([open]) {
-      opacity: 0;
-      transform: translateY(2rem);
+      clip-path: inset(0 0 100% 0);
       pointer-events: none;
     }
 
     @starting-style {
       dialog[open] {
-        opacity: 0;
-        transform: translateY(2rem);
+        clip-path: inset(0 0 100% 0);
       }
     }
   }
@@ -173,7 +215,14 @@ const navItems = [
   const menu = document.querySelector<HTMLDialogElement>("#mobile-nav");
   const header = document.getElementById("main-header");
 
-  document.getElementById("burger-btn")?.addEventListener("click", () => menu?.showModal());
+  document.getElementById("burger-btn")?.addEventListener("click", (event) => {
+    menu?.toggleAttribute("data-pointer-open", event.detail > 0);
+    menu?.showModal();
+  });
+  menu?.addEventListener("keydown", () => menu.removeAttribute("data-pointer-open"));
+  document.getElementById("close-mobile-nav")?.addEventListener("blur", () => {
+    menu?.removeAttribute("data-pointer-open");
+  });
   menu?.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a, #close-mobile-nav"))
       menu.close();

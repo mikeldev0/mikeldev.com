@@ -1,7 +1,6 @@
 ---
 import DesktopIcon from "../icons/DesktopIcon.astro";
 import GitHubIcon from "../icons/GitHubIcon.astro";
-import { env as bindings } from "cloudflare:workers";
 import { env } from "../lib/env";
 import { fetchPinnedRepos, type Project } from "../lib/github-projects";
 
@@ -63,11 +62,7 @@ const STATIC_PROJECTS: Project[] = [
   },
 ];
 
-const pins = await fetchPinnedRepos(
-  GITHUB_USERNAME,
-  bindings.GITHUB_TOKEN ?? env.githubToken,
-  bindings.GITHUB_URL ?? env.githubUrl
-);
+const pins = await fetchPinnedRepos(GITHUB_USERNAME, env.githubToken, env.githubUrl);
 const PROJECTS = pins.length ? pins : STATIC_PROJECTS;
 
 const getRepositoryUrl = (github?: string) => {

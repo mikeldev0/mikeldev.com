@@ -3,9 +3,16 @@
   "type": "module",
   "version": "0.0.1",
   "packageManager": "pnpm@11.5.2",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.24.0",
+      "onFail": "download"
+    }
+  },
   "scripts": {
     "dev": "astro dev",
-    "start": "npx serve dist",
+    "start": "astro dev",
     "test": "node --test tests/*.test.mjs",
     "verify:agents": "node scripts/verify-agent-readiness.mjs",
     "build": "pnpm test && astro check && astro build",
@@ -15,35 +22,32 @@
     "check": "astro check",
     "lint-staged": "lint-staged",
     "astro": "astro",
-    "serve": "npx serve dist",
+    "serve": "astro preview",
     "prepare": "husky"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.2.1",
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/cloudflare": "^14.4.11",
     "@fontsource-variable/onest": "^5.0.4",
-    "astro": "^7.2.2",
+    "astro": "^7.5.1",
     "gsap": "^3.15.0",
     "resend": "^6.12.4",
-    "sharp": "^0.33.4",
     "tailwindcss": "^3.4.6",
-    "tailwindcss-animate": "^1.0.7",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
+    "autoprefixer": "^10.7.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.7",
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^0.14.1",
-    "serve": "^14.2.4",
     "typescript": "^5.9.3",
-    "wrangler": "^4.123.0"
+    "wrangler": "^4.173.1"
   },
   "lint-staged": {
-    "*.{astro,js,jsx,ts,tsx,json,css,scss,md,mdx,yml,yaml}": [
+    "*.{astro,js,mjs,jsx,ts,tsx,json,jsonc,css,scss,md,mdx,yml,yaml}": [
       "prettier --write"
     ]
   }

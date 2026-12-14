@@ -53,7 +53,7 @@
     "biodatup": {
       "date": "Ott 2025 - Ott 2026",
       "title": "Software Developer | Biodatup",
-      "description": "Ho guidato il progetto, progettato l’architettura e sviluppato gran parte del sistema. Ho sviluppato <strong>flussi di lavoro con agenti IA</strong> per automatizzare l’analisi dei protocolli degli studi clinici, validare i dati estratti e segnalare le incongruenze da verificare. Ho inoltre realizzato servizi con <strong>Django</strong>, interfacce con <strong>React</strong>, modelli di dati relazionali e query SQL per i team clinici e di prodotto."
+      "description": "Ho guidato lo sviluppo di una piattaforma per studi clinici. Ho progettato l’architettura del frontend e del backend, sviluppato l’intero backend e definito il modello dei dati e le sue relazioni. Ho anche guidato la progettazione del frontend. Ho sviluppato <strong>flussi di lavoro con agenti IA</strong> per automatizzare l’analisi dei protocolli degli studi clinici, validare i dati estratti e segnalare le incongruenze da verificare. Ho inoltre realizzato servizi con <strong>Django</strong> e interfacce con <strong>React</strong> e scritto query SQL per i team clinici e di prodotto."
     },
     "codetec": {
       "date": "Gen 2025 - Set 2025",

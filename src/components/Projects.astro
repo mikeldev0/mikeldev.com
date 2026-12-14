@@ -1,5 +1,4 @@
 ---
-import Image from "astro/components/Image.astro";
 import DesktopIcon from "../icons/DesktopIcon.astro";
 import GitHubIcon from "../icons/GitHubIcon.astro";
 import { env as bindings } from "cloudflare:workers";
@@ -95,16 +94,13 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
         >
           <div class="project-media aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-[var(--border)] transition-all duration-500 group-hover:ring-[var(--ink)]">
             {image ? (
-              <Image
+              <img
                 src={image}
                 alt={`Vista previa de ${title}`}
                 width="560"
                 height="350"
-                widths={[280, 560]}
-                sizes="(min-width: 768px) 280px, calc(100vw - 48px)"
                 loading="lazy"
                 decoding="async"
-                inferSize
                 class="h-full w-full object-cover"
               />
             ) : (

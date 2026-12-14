@@ -21,368 +21,378 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
 <Layout
   title="mikeldev | Mikel Echeverria - Full-Stack Developer"
   description="mikeldev es el portafolio profesional de Mikel Echeverria, Desarrollador Full Stack (Laravel, Vue/Nuxt, React/Next.js)."
-/>
-<script is:inline>
-  if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    document.documentElement.classList.add("hero-motion-armed", "page-motion-armed");
-  }
-</script>
-<main
-  class="max-w-3xl mx-auto px-6 text-zinc-900 transition-colors duration-300 dark:text-zinc-100"
 >
-  <SectionContainer class="pt-28 pb-20 sm:pt-40 sm:pb-28 lg:pt-64 lg:pb-40">
-    <div id="hero-motion" class="flex flex-col items-start gap-y-10 sm:gap-y-12">
-      <div class="flex flex-col items-start gap-y-6 lg:flex-row lg:items-center lg:gap-x-8">
-        <div
-          id="hero-avatar-anchor"
-          class="relative size-28 shrink-0 rounded-[28px] sm:size-32 lg:size-36"
-        >
-          <Image
-            id="hero-avatar-fallback"
-            class="size-full rounded-[28px] object-cover object-center shadow-2xl shadow-zinc-900/20 dark:shadow-black/40"
-            src={myPhoto}
-            alt="Mikel Echeverria, Desarrollador Full Stack"
-            width="288"
-            height="288"
-            loading="eager"
-            fetchpriority="high"
-            densities={[1, 2]}
-          />
-        </div>
-        <div class="min-w-0 space-y-2">
-          <h1
-            class="max-w-full break-words text-4xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 sm:text-5xl lg:text-7xl"
-          >
-            <span data-i18n="hero.hello" data-hero-split>Mikel Echeverria</span>
-            <span
-              class="mt-2 block text-sm font-bold tracking-[0.2em] text-[var(--ink-muted)] sm:text-base"
-              data-hero-fade="brand"
-            >
-              mikeldev
-            </span>
-          </h1>
+  <script is:inline>
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("hero-motion-armed", "page-motion-armed");
+    }
+  </script>
+  <main
+    class="max-w-3xl mx-auto px-6 text-zinc-900 transition-colors duration-300 dark:text-zinc-100"
+  >
+    <SectionContainer class="pt-28 pb-20 sm:pt-40 sm:pb-28 lg:pt-64 lg:pb-40">
+      <div id="hero-motion" class="flex flex-col items-start gap-y-10 sm:gap-y-12">
+        <div class="flex flex-col items-start gap-y-6 lg:flex-row lg:items-center lg:gap-x-8">
           <div
-            class="flex max-w-full items-center gap-x-2.5 text-[11px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400/90 uppercase"
+            id="hero-avatar-anchor"
+            class="relative size-28 shrink-0 rounded-[28px] sm:size-32 lg:size-36"
           >
-            <span class="hero-availability-dot relative flex h-2 w-2" data-hero-fade="availability">
+            <Image
+              id="hero-avatar-fallback"
+              class="size-full rounded-[28px] object-cover object-center shadow-2xl shadow-zinc-900/20 dark:shadow-black/40"
+              src={myPhoto}
+              alt="Mikel Echeverria, Desarrollador Full Stack"
+              width="288"
+              height="288"
+              loading="eager"
+              fetchpriority="high"
+              densities={[1, 2]}
+            />
+          </div>
+          <div class="min-w-0 space-y-2">
+            <h1
+              class="max-w-full break-words text-4xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 sm:text-5xl lg:text-7xl"
+            >
+              <span data-i18n="hero.hello" data-hero-split>Mikel Echeverria</span>
               <span
-                class="hero-availability-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
-              ></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span data-i18n="badge.available" data-hero-fade="availability">
-              Disponible para trabajar
-            </span>
+                class="mt-2 block text-sm font-bold tracking-[0.2em] text-[var(--ink-muted)] sm:text-base"
+                data-hero-fade="brand"
+              >
+                mikeldev
+              </span>
+            </h1>
+            <div
+              class="flex max-w-full items-center gap-x-2.5 text-[11px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400/90 uppercase"
+            >
+              <span
+                class="hero-availability-dot relative flex h-2 w-2"
+                data-hero-fade="availability"
+              >
+                <span
+                  class="hero-availability-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                ></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span data-i18n="badge.available" data-hero-fade="availability">
+                Disponible para trabajar
+              </span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="max-w-2xl space-y-8">
-        <p
-          class="text-xl sm:text-2xl font-medium leading-relaxed text-zinc-600 dark:text-zinc-400 text-pretty"
-          data-i18n="hero.description"
-          data-hero-split
-        >
-          Desarrollador Full Stack — Laravel · Vue/Nuxt · React/Next.js
-        </p>
-        <div
-          class="flex flex-wrap items-center gap-x-3 gap-y-2"
-          role="list"
-          aria-label="Stack técnico"
-          data-i18n-aria-label="hero.skillsLabel"
-          data-hero-fade="skills"
-        >
-          {
-            HEADLINE_SKILLS.map((skill, index) => (
-              <>
-                <span
-                  role="listitem"
-                  class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--primary)]"
-                >
-                  {skill}
-                </span>
-                {index < HEADLINE_SKILLS.length - 1 && (
-                  <span class="size-1 rounded-full bg-[var(--border)]" aria-hidden="true" />
-                )}
-              </>
-            ))
-          }
-        </div>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a
-            data-hero-fade="cta"
-            href="/#contacto"
-            class="inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--bg)] bg-[var(--primary)] rounded-full transition-all hover:scale-[1.03] active:scale-[0.97] shadow-lg shadow-[var(--primary-muted)]"
-            data-i18n="cta.contact"
+        <div class="max-w-2xl space-y-8">
+          <p
+            class="text-xl sm:text-2xl font-medium leading-relaxed text-zinc-600 dark:text-zinc-400 text-pretty"
+            data-i18n="hero.description"
+            data-hero-split
           >
-            Contactar
-          </a>
+            Desarrollador Full Stack — Laravel · Vue/Nuxt · React/Next.js
+          </p>
+          <div
+            class="flex flex-wrap items-center gap-x-3 gap-y-2"
+            role="list"
+            aria-label="Stack técnico"
+            data-i18n-aria-label="hero.skillsLabel"
+            data-hero-fade="skills"
+          >
+            {
+              HEADLINE_SKILLS.map((skill, index) => (
+                <>
+                  <span
+                    role="listitem"
+                    class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--primary)]"
+                  >
+                    {skill}
+                  </span>
+                  {index < HEADLINE_SKILLS.length - 1 && (
+                    <span class="size-1 rounded-full bg-[var(--border)]" aria-hidden="true" />
+                  )}
+                </>
+              ))
+            }
+          </div>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a
+              data-hero-fade="cta"
+              href="/#contacto"
+              class="inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--bg)] bg-[var(--primary)] rounded-full transition-all hover:scale-[1.03] active:scale-[0.97] shadow-lg shadow-[var(--primary-muted)]"
+              data-i18n="cta.contact"
+            >
+              Contactar
+            </a>
+            <a
+              data-hero-fade="cta"
+              href="/cvs/mikel-echeverria-cv-es-fullstack.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400 border border-[var(--border)] rounded-full transition-all hover:bg-[var(--surface)]"
+              data-i18n="cta.viewCv"
+              data-i18n-href="cta.cvPath"
+            >
+              Ver CV
+            </a>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
           <a
-            data-hero-fade="cta"
-            href="/cvs/mikel-echeverria-cv-es-fullstack.pdf"
+            href="https://m.mikeldev.com/github"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400 border border-[var(--border)] rounded-full transition-all hover:bg-[var(--surface)]"
-            data-i18n="cta.viewCv"
-            data-i18n-href="cta.cvPath"
+            data-hero-fade="social"
+            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
           >
-            Ver CV
+            <GitHubIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <span>GitHub</span>
           </a>
-        </div>
+          <a
+            href="https://m.mikeldev.com/linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-hero-fade="social"
+            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
+          >
+            <LinkedInIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://m.mikeldev.com/x"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-hero-fade="social"
+            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
+          >
+            <XIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <span>X</span>
+          </a>
+          <a
+            href="mailto:mikel@mikeldev.com"
+            data-hero-fade="social"
+            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
+          >
+            <MailIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <span>Email</span>
+          </a>
+        </nav>
       </div>
+    </SectionContainer>
 
-      <nav class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
-        <a
-          href="https://m.mikeldev.com/github"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-hero-fade="social"
-          class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-        >
-          <GitHubIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-          <span>GitHub</span>
-        </a>
-        <a
-          href="https://m.mikeldev.com/linkedin"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-hero-fade="social"
-          class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-        >
-          <LinkedInIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-          <span>LinkedIn</span>
-        </a>
-        <a
-          href="https://m.mikeldev.com/x"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-hero-fade="social"
-          class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-        >
-          <XIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-          <span>X</span>
-        </a>
-        <a
-          href="mailto:mikel@mikeldev.com"
-          data-hero-fade="social"
-          class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-        >
-          <MailIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-          <span>Email</span>
-        </a>
-      </nav>
-    </div>
-  </SectionContainer>
+    <SectionContainer id="experiencia" class="py-24 sm:py-40">
+      <h2
+        class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
+        data-i18n="nav.experience"
+      >
+        Experiencia
+      </h2>
+      <Experiences />
+    </SectionContainer>
 
-  <SectionContainer id="experiencia" class="py-24 sm:py-40">
-    <h2
-      class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
-      data-i18n="nav.experience"
-    >
-      Experiencia
-    </h2>
-    <Experiences />
-  </SectionContainer>
+    <SectionContainer id="proyectos" class="py-24 sm:py-40 lg:py-48">
+      <h2
+        class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
+        data-i18n="nav.projects"
+      >
+        Proyectos
+      </h2>
+      <Projects />
+    </SectionContainer>
 
-  <SectionContainer id="proyectos" class="py-24 sm:py-40 lg:py-48">
-    <h2
-      class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
-      data-i18n="nav.projects"
-    >
-      Proyectos
-    </h2>
-    <Projects />
-  </SectionContainer>
+    <SectionContainer id="contacto" class="py-24 sm:py-40 lg:py-48">
+      <h2
+        class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
+        data-i18n="nav.contact"
+      >
+        Contacto
+      </h2>
+      <ContactForm />
+    </SectionContainer>
 
-  <SectionContainer id="contacto" class="py-24 sm:py-40 lg:py-48">
-    <h2
-      class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
-      data-i18n="nav.contact"
-    >
-      Contacto
-    </h2>
-    <ContactForm />
-  </SectionContainer>
+    <SectionContainer id="sobre-mi" class="py-24 sm:py-40 lg:py-48">
+      <h2
+        class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
+        data-i18n="nav.about"
+      >
+        Sobre mí
+      </h2>
+      <AboutMe />
+    </SectionContainer>
 
-  <SectionContainer id="sobre-mi" class="py-24 sm:py-40 lg:py-48">
-    <h2
-      class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
-      data-i18n="nav.about"
-    >
-      Sobre mí
-    </h2>
-    <AboutMe />
-  </SectionContainer>
+    <ScrollTopButton />
+    <Footer />
+  </main>
 
-  <ScrollTopButton />
-  <Footer />
-</main>
+  <LocalAiChat />
 
-<LocalAiChat />
+  <script>
+    import { gsap } from "gsap";
 
-<script>
-  import { gsap } from "gsap";
+    let heroTimeline: gsap.core.Timeline | null = null;
 
-  let heroTimeline: gsap.core.Timeline | null = null;
+    const splitText = (element: HTMLElement) => {
+      if (element.querySelector("[data-hero-word]")) return;
 
-  const splitText = (element: HTMLElement) => {
-    if (element.querySelector("[data-hero-word]")) return;
-
-    const words = element.textContent?.split(/\s+/).filter(Boolean) ?? [];
-    element.replaceChildren(
-      ...words.map((word, index) => {
-        const item = document.createElement("span");
-        item.className = "hero-word";
-        item.dataset.heroWord = String(index);
-        item.textContent = index === words.length - 1 ? word : `${word} `;
-        return item;
-      })
-    );
-  };
-
-  const runHeroMotion = () => {
-    const hero = document.getElementById("hero-motion");
-    const header = document.getElementById("main-header");
-    const image = document.getElementById("scroll-linked-avatar");
-
-    if (!hero || !header || !image) return;
-
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      return;
-    }
-
-    const splitTargets = [...hero.querySelectorAll<HTMLElement>("[data-hero-split]")];
-    splitTargets.forEach(splitText);
-
-    const titleWords = [
-      ...hero.querySelectorAll<HTMLElement>('[data-i18n="hero.hello"] [data-hero-word]'),
-    ];
-    const descriptionWords = [
-      ...hero.querySelectorAll<HTMLElement>('[data-i18n="hero.description"] [data-hero-word]'),
-    ];
-    const fades = [...hero.querySelectorAll<HTMLElement>("[data-hero-fade]")];
-    const brandItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="brand"]')];
-    const availabilityItems = [
-      ...hero.querySelectorAll<HTMLElement>('[data-hero-fade="availability"]'),
-    ];
-    const ctaItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="cta"]')];
-    const socialItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="social"]')];
-    const skillItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="skills"]')];
-    const headerItems = [...header.querySelectorAll<HTMLElement>("[data-motion-header-item]")];
-    const animatedTargets = [header, ...headerItems, ...titleWords, ...descriptionWords, ...fades];
-
-    heroTimeline?.kill();
-    gsap.set(animatedTargets, { clearProps: "opacity,visibility,transform,filter" });
-    gsap.set(header, { autoAlpha: 0, y: -14 });
-    gsap.set(headerItems, { autoAlpha: 0, y: -8 });
-    gsap.set(image, { filter: "blur(16px)" });
-    gsap.set([...titleWords, ...descriptionWords], {
-      autoAlpha: 0,
-      filter: "blur(10px)",
-      y: "0.35em",
-    });
-    gsap.set(fades, { autoAlpha: 0, y: 10 });
-
-    heroTimeline = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      onComplete: () => {
-        gsap.set(animatedTargets, { clearProps: "opacity,visibility,transform,filter" });
-        gsap.set(image, { clearProps: "filter" });
-        heroTimeline = null;
-        document.documentElement.classList.remove("hero-motion-armed");
-      },
-    });
-
-    heroTimeline
-      .to(header, { autoAlpha: 1, y: 0, duration: 0.35 }, 0)
-      .to(headerItems, { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.04 }, 0.08)
-      .to(image, { filter: "blur(0px)", duration: 0.5 }, 0.45)
-      .to(
-        titleWords,
-        { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.36, stagger: 0.04 },
-        0.96
-      )
-      .to(brandItems, { autoAlpha: 1, y: 0, duration: 0.32 }, 1.37)
-      .to(availabilityItems, { autoAlpha: 1, y: 0, duration: 0.3 }, 1.7)
-      .to(
-        descriptionWords,
-        { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.36, stagger: 0.028 },
-        2.01
-      )
-      .to(skillItems, { autoAlpha: 1, y: 0, duration: 0.32 }, 2.48)
-      .to(ctaItems, { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.06 }, 2.78)
-      .to(socialItems, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, 3.17);
-  };
-
-  const replayHeroMotion = () => {
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-
-    document.documentElement.classList.add("hero-motion-armed");
-    runHeroMotion();
-  };
-
-  const initPageMotion = () => {
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-
-    const revealTargets = [
-      ...document.querySelectorAll<HTMLElement>("main > .section:not(:first-child)"),
-    ];
-
-    if (!revealTargets.length) return;
-
-    const reveal = (target: HTMLElement) => {
-      if (target.dataset.motionRevealed) return;
-      target.dataset.motionRevealed = "true";
-
-      gsap.fromTo(
-        target,
-        { autoAlpha: 0, y: 24 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          overwrite: "auto",
-          clearProps: "opacity,visibility,transform",
-          onComplete: () => target.classList.add("motion-visible"),
-        }
+      const words = element.textContent?.split(/\s+/).filter(Boolean) ?? [];
+      element.replaceChildren(
+        ...words.map((word, index) => {
+          const item = document.createElement("span");
+          item.className = "hero-word";
+          item.dataset.heroWord = String(index);
+          item.textContent = index === words.length - 1 ? word : `${word} `;
+          return item;
+        })
       );
-
-      observer.unobserve(target);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) reveal(entry.target as HTMLElement);
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
-    );
+    const runHeroMotion = () => {
+      const hero = document.getElementById("hero-motion");
+      const header = document.getElementById("main-header");
+      const image = document.getElementById("scroll-linked-avatar");
 
-    revealTargets.forEach((target) => observer.observe(target));
-    window.addEventListener(
-      "pagehide",
-      (event) => {
-        if (!event.persisted) observer.disconnect();
-      },
-      { once: true }
-    );
-  };
+      if (!hero || !header || !image) return;
 
-  window.addEventListener("languagechange", () => {
-    replayHeroMotion();
-  });
+      if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        return;
+      }
 
-  document.addEventListener("astro:after-swap", replayHeroMotion);
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) replayHeroMotion();
-  });
-  window.addEventListener("pagehide", () => heroTimeline?.kill(), { once: true });
+      const splitTargets = [...hero.querySelectorAll<HTMLElement>("[data-hero-split]")];
+      splitTargets.forEach(splitText);
 
-  runHeroMotion();
-  initPageMotion();
-</script>
+      const titleWords = [
+        ...hero.querySelectorAll<HTMLElement>('[data-i18n="hero.hello"] [data-hero-word]'),
+      ];
+      const descriptionWords = [
+        ...hero.querySelectorAll<HTMLElement>('[data-i18n="hero.description"] [data-hero-word]'),
+      ];
+      const fades = [...hero.querySelectorAll<HTMLElement>("[data-hero-fade]")];
+      const brandItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="brand"]')];
+      const availabilityItems = [
+        ...hero.querySelectorAll<HTMLElement>('[data-hero-fade="availability"]'),
+      ];
+      const ctaItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="cta"]')];
+      const socialItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="social"]')];
+      const skillItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="skills"]')];
+      const headerItems = [...header.querySelectorAll<HTMLElement>("[data-motion-header-item]")];
+      const animatedTargets = [
+        header,
+        ...headerItems,
+        ...titleWords,
+        ...descriptionWords,
+        ...fades,
+      ];
+
+      heroTimeline?.kill();
+      gsap.set(animatedTargets, { clearProps: "opacity,visibility,transform,filter" });
+      gsap.set(header, { autoAlpha: 0, y: -14 });
+      gsap.set(headerItems, { autoAlpha: 0, y: -8 });
+      gsap.set(image, { filter: "blur(16px)" });
+      gsap.set([...titleWords, ...descriptionWords], {
+        autoAlpha: 0,
+        filter: "blur(10px)",
+        y: "0.35em",
+      });
+      gsap.set(fades, { autoAlpha: 0, y: 10 });
+
+      heroTimeline = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        onComplete: () => {
+          gsap.set(animatedTargets, { clearProps: "opacity,visibility,transform,filter" });
+          gsap.set(image, { clearProps: "filter" });
+          heroTimeline = null;
+          document.documentElement.classList.remove("hero-motion-armed");
+        },
+      });
+
+      heroTimeline
+        .to(header, { autoAlpha: 1, y: 0, duration: 0.35 }, 0)
+        .to(headerItems, { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.04 }, 0.08)
+        .to(image, { filter: "blur(0px)", duration: 0.5 }, 0.45)
+        .to(
+          titleWords,
+          { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.36, stagger: 0.04 },
+          0.96
+        )
+        .to(brandItems, { autoAlpha: 1, y: 0, duration: 0.32 }, 1.37)
+        .to(availabilityItems, { autoAlpha: 1, y: 0, duration: 0.3 }, 1.7)
+        .to(
+          descriptionWords,
+          { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.36, stagger: 0.028 },
+          2.01
+        )
+        .to(skillItems, { autoAlpha: 1, y: 0, duration: 0.32 }, 2.48)
+        .to(ctaItems, { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.06 }, 2.78)
+        .to(socialItems, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, 3.17);
+    };
+
+    const replayHeroMotion = () => {
+      if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+      document.documentElement.classList.add("hero-motion-armed");
+      runHeroMotion();
+    };
+
+    const initPageMotion = () => {
+      if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+      const revealTargets = [
+        ...document.querySelectorAll<HTMLElement>("main > .section:not(:first-child)"),
+      ];
+
+      if (!revealTargets.length) return;
+
+      const reveal = (target: HTMLElement) => {
+        if (target.dataset.motionRevealed) return;
+        target.dataset.motionRevealed = "true";
+
+        gsap.fromTo(
+          target,
+          { autoAlpha: 0, y: 24 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            overwrite: "auto",
+            clearProps: "opacity,visibility,transform",
+            onComplete: () => target.classList.add("motion-visible"),
+          }
+        );
+
+        observer.unobserve(target);
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) reveal(entry.target as HTMLElement);
+          });
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
+      );
+
+      revealTargets.forEach((target) => observer.observe(target));
+      window.addEventListener(
+        "pagehide",
+        (event) => {
+          if (!event.persisted) observer.disconnect();
+        },
+        { once: true }
+      );
+    };
+
+    window.addEventListener("languagechange", () => {
+      replayHeroMotion();
+    });
+
+    document.addEventListener("astro:after-swap", replayHeroMotion);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) replayHeroMotion();
+    });
+    window.addEventListener("pagehide", () => heroTimeline?.kill(), { once: true });
+
+    runHeroMotion();
+    initPageMotion();
+  </script>
+</Layout>
 
 <style>
   :global(html.hero-motion-armed #main-header) {

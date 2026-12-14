@@ -1,11 +1,16 @@
 {
   "nav": {
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "mobileNavigation": "Navigation",
     "experience": "Erfahrung",
     "projects": "Projekte",
     "about": "Über mich",
     "contact": "Kontakt"
   },
   "holiday": {
+    "enableSnow": "Schnee einschalten",
+    "disableSnow": "Schnee ausschalten",
     "snow": "Weihnachtsschnee"
   },
   "badge": {

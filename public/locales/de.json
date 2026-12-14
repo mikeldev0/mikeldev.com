@@ -6,6 +6,8 @@
     "contact": "Kontakt"
   },
   "holiday": {
+    "enableSnow": "Schnee einschalten",
+    "disableSnow": "Schnee ausschalten",
     "snow": "Weihnachtsschnee"
   },
   "badge": {

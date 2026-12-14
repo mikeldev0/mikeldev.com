@@ -77,7 +77,7 @@ const navItems = [
               hidden
               id="holiday-snow-toggle"
               type="button"
-              class="size-11 -mx-2 place-items-center rounded-md text-[var(--ink-muted)] hover:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] [&:not([hidden])]:grid"
+              class="relative size-11 -mx-2 place-items-center rounded-md text-[var(--ink-muted)] hover:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] [&:not([hidden])]:grid"
               aria-controls="holiday-snowfall"
               aria-pressed="false"
               aria-label={es.holiday.snow}
@@ -97,6 +97,14 @@ const navItems = [
                 <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93M9 5l3 3 3-3M5 9l3 3-3 3m4 4 3-3 3 3m4-10-3 3 3 3" />
                 <path class="snow-off-mark" d="m3 21 18-18" stroke-width="3" />
               </svg>
+              <span class="snow-tooltip" aria-hidden="true">
+                <span class="snow-tooltip-on" data-i18n="holiday.disableSnow">
+                  {es.holiday.disableSnow}
+                </span>
+                <span class="snow-tooltip-off" data-i18n="holiday.enableSnow">
+                  {es.holiday.enableSnow}
+                </span>
+              </span>
             </button>
           )
         }
@@ -149,6 +157,35 @@ const navItems = [
 </dialog>
 
 <style>
+  .snow-tooltip {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .snow-tooltip {
+      position: absolute;
+      inset: calc(100% + 4px) auto auto 50%;
+      translate: -50% 0;
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.75rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    #holiday-snow-toggle:is(:hover, :focus-visible) .snow-tooltip {
+      display: block;
+    }
+
+    #holiday-snow-toggle[aria-pressed="true"] .snow-tooltip-off,
+    #holiday-snow-toggle[aria-pressed="false"] .snow-tooltip-on {
+      display: none;
+    }
+  }
+
   #holiday-snow-toggle[aria-pressed="true"] .snow-off-mark {
     display: none;
   }

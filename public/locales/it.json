@@ -110,6 +110,7 @@
     "phone": "Telefono",
     "inquiryType": "Tipo di richiesta",
     "budget": "Budget",
+    "budgetPlaceholder": "Ad es. 5.000–10.000 €",
     "timeline": "Scadenza",
     "message": "Messaggio",
     "submit": "Invia messaggio",

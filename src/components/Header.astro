@@ -118,9 +118,13 @@ const navItems = [
           aria-expanded="false"
           aria-controls="mobile-nav"
           aria-haspopup="dialog"
-          aria-label="Abrir menú"
+          aria-labelledby="mobile-menu-open-label"
           class="grid size-11 place-items-center rounded-md text-[var(--ink)] hover:text-[var(--primary)] transition-colors"
         >
+          <span id="mobile-menu-open-label" hidden data-i18n="nav.openMenu">{es.nav.openMenu}</span>
+          <span id="mobile-menu-close-label" hidden data-i18n="nav.closeMenu"
+            >{es.nav.closeMenu}</span
+          >
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -133,7 +137,8 @@ const navItems = [
 </header>
 
 <dialog
-  aria-label="Navegación"
+  aria-label={es.nav.mobileNavigation}
+  data-i18n-aria-label="nav.mobileNavigation"
   id="mobile-nav"
   class="fixed inset-0 m-0 h-full w-full max-h-none max-w-none open:flex flex-col items-center justify-center px-6"
 >
@@ -295,13 +300,20 @@ const navItems = [
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let movement: Animation | undefined;
 
+  function setMenuButtonState(open: boolean) {
+    burger?.setAttribute("aria-expanded", String(open));
+    burger?.setAttribute(
+      "aria-labelledby",
+      open ? "mobile-menu-close-label" : "mobile-menu-open-label"
+    );
+  }
+
   function moveButton(slot: HTMLElement, open: boolean) {
     if (!burger) return;
     const before = burger.getBoundingClientRect();
     movement?.cancel();
     slot.append(burger);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    setMenuButtonState(open);
     const after = burger.getBoundingClientRect();
     if (!reducedMotion.matches && before.width && after.width) {
       movement = burger.animate(
@@ -333,8 +345,7 @@ const navItems = [
     const after = home.getBoundingClientRect();
     movement?.cancel();
     menu.setAttribute("data-closing", "");
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Abrir menú");
+    setMenuButtonState(false);
     movement = burger.animate(
       [
         { transform: "none" },

@@ -1,5 +1,8 @@
 {
   "nav": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileNavigation": "Navigation",
     "experience": "Experience",
     "projects": "Projects",
     "about": "About me",

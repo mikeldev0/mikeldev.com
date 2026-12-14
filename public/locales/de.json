@@ -13,8 +13,7 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "role": "Backend-Entwickler in Pamplona, Spanien",
-    "description": "Ich entwickle APIs und Webanwendungen. Mit Swiss Open Data MCP gebe ich KI-Agenten Zugriff auf öffentliche Daten aus der Schweiz.",
+    "description": "Softwareentwickler für Backend, Webanwendungen und KI-Agenten",
     "experience": "Jahre als Entwickler",
     "skillsLabel": "Technische Kenntnisse"
   },

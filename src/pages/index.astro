@@ -17,11 +17,17 @@ import LocalAiChat from "../components/LocalAiChat.astro";
 import myPhoto from "/public/photo.webp";
 
 const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "PostgreSQL"];
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: "https://m.mikeldev.com/github", Icon: GitHubIcon },
+  { label: "LinkedIn", href: "https://m.mikeldev.com/linkedin", Icon: LinkedInIcon },
+  { label: "X", href: "https://m.mikeldev.com/x", Icon: XIcon },
+  { label: "Email", href: "mailto:mikel@mikeldev.com", Icon: MailIcon },
+];
 ---
 
 <Layout
-  title={`${es.hero.hello} | ${es.hero.role}`}
-  description="Más de 5 años desarrollando software. Creo APIs con Python y Django, aplicaciones web con React y herramientas para agentes de IA."
+  title="Mikel Echeverria | Ingeniero de software backend en Pamplona"
+  description="Mikel Echeverria, ingeniero de software en Pamplona. Más de 5 años desarrollando software. Desarrollo APIs con Python y Django, aplicaciones web y flujos de trabajo con agentes de IA y MCP."
 >
   <script is:inline>
     if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -31,8 +37,8 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
   <main
     class="max-w-3xl mx-auto px-6 text-zinc-900 transition-colors duration-300 dark:text-zinc-100"
   >
-    <SectionContainer class="pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-48 lg:pb-40">
-      <div id="hero-motion" class="flex flex-col items-start gap-y-7 sm:gap-y-10">
+    <SectionContainer class="pt-28 pb-20 sm:pt-40 sm:pb-28 lg:pt-64 lg:pb-40">
+      <div id="hero-motion" class="flex flex-col items-start gap-y-10 sm:gap-y-12">
         <div class="flex flex-col items-start gap-y-6 lg:flex-row lg:items-center lg:gap-x-8">
           <div
             id="hero-avatar-anchor"
@@ -56,11 +62,10 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
             >
               <span data-i18n="hero.hello" data-hero-split>Mikel Echeverria</span>
               <span
-                class="mt-2 block text-base font-medium tracking-normal text-[var(--ink-muted)] sm:text-xl"
-                data-i18n="hero.role"
-                data-hero-fade="role"
+                class="mt-2 block text-sm font-bold tracking-[0.2em] text-[var(--ink-muted)] sm:text-base"
+                data-hero-fade="brand"
               >
-                {es.hero.role}
+                mikeldev
               </span>
             </h1>
             <div
@@ -82,9 +87,9 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
           </div>
         </div>
 
-        <div class="max-w-2xl space-y-6 sm:space-y-7">
+        <div class="max-w-2xl space-y-8">
           <p
-            class="text-lg sm:text-2xl font-medium leading-relaxed text-zinc-600 dark:text-zinc-400 text-pretty"
+            class="text-xl sm:text-2xl font-medium leading-relaxed text-zinc-600 dark:text-zinc-400 text-pretty"
             data-i18n="hero.description"
             data-hero-split
           >
@@ -92,17 +97,17 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
           </p>
           <p
             class="flex items-center gap-3 text-base font-medium leading-snug text-[var(--ink-muted)] sm:text-lg"
-            data-hero-fade="details"
+            data-hero-fade="skills"
           >
             <strong class="text-4xl tracking-tight text-[var(--primary)] sm:text-5xl">5+</strong>
             <span class="text-balance" data-i18n="hero.experience">{es.hero.experience}</span>
           </p>
           <div
-            class="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-3"
+            class="flex flex-wrap items-center gap-x-3 gap-y-2"
             role="list"
             aria-label="Stack técnico"
             data-i18n-aria-label="hero.skillsLabel"
-            data-hero-fade="details"
+            data-hero-fade="skills"
           >
             {
               HEADLINE_SKILLS.map((skill, index) => (
@@ -114,16 +119,13 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
                     {skill}
                   </span>
                   {index < HEADLINE_SKILLS.length - 1 && (
-                    <span
-                      class="hidden size-1 rounded-full bg-[var(--border)] sm:block"
-                      aria-hidden="true"
-                    />
+                    <span class="size-1 rounded-full bg-[var(--border)]" aria-hidden="true" />
                   )}
                 </>
               ))
             }
           </div>
-          <div class="flex flex-wrap gap-3 pt-2 sm:gap-4">
+          <div class="flex flex-wrap gap-4 pt-2">
             <a
               data-hero-fade="cta"
               href="/#contacto"
@@ -147,44 +149,23 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
         </div>
 
         <nav aria-label="Redes y contacto" class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
-          <a
-            href="https://m.mikeldev.com/github"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-hero-fade="social"
-            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-          >
-            <GitHubIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href="https://m.mikeldev.com/linkedin"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-hero-fade="social"
-            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-          >
-            <LinkedInIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-            <span>LinkedIn</span>
-          </a>
-          <a
-            href="https://m.mikeldev.com/x"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-hero-fade="social"
-            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-          >
-            <XIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-            <span>X</span>
-          </a>
-          <a
-            href="mailto:mikel@mikeldev.com"
-            data-hero-fade="social"
-            class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
-          >
-            <MailIcon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-            <span>Email</span>
-          </a>
+          {
+            SOCIAL_LINKS.map(({ label, href, Icon }) => {
+              const external = href.startsWith("https://");
+              return (
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  data-hero-fade="social"
+                  class="hero-social-link flex items-center gap-x-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:text-[var(--primary)] dark:text-zinc-300 group"
+                >
+                  <Icon class="size-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+                  <span>{label}</span>
+                </a>
+              );
+            })
+          }
         </nav>
       </div>
     </SectionContainer>
@@ -276,13 +257,8 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
         ...hero.querySelectorAll<HTMLElement>('[data-i18n="hero.description"] [data-hero-word]'),
       ];
       const fades = [...hero.querySelectorAll<HTMLElement>("[data-hero-fade]")];
-      const roleItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="role"]')];
-      const availabilityItems = [
-        ...hero.querySelectorAll<HTMLElement>('[data-hero-fade="availability"]'),
-      ];
-      const ctaItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="cta"]')];
-      const socialItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="social"]')];
-      const detailItems = [...hero.querySelectorAll<HTMLElement>('[data-hero-fade="details"]')];
+      const fadeGroup = (name: string) =>
+        hero.querySelectorAll<HTMLElement>(`[data-hero-fade="${name}"]`);
       const headerItems = [...header.querySelectorAll<HTMLElement>("[data-motion-header-item]")];
       const animatedTargets = [
         header,
@@ -323,16 +299,16 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
           { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.36, stagger: 0.04 },
           0.96
         )
-        .to(roleItems, { autoAlpha: 1, y: 0, duration: 0.32 }, 1.37)
-        .to(availabilityItems, { autoAlpha: 1, y: 0, duration: 0.3 }, 1.7)
+        .to(fadeGroup("brand"), { autoAlpha: 1, y: 0, duration: 0.32 }, 1.37)
+        .to(fadeGroup("availability"), { autoAlpha: 1, y: 0, duration: 0.3 }, 1.7)
         .to(
           descriptionWords,
           { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.36, stagger: 0.028 },
           2.01
         )
-        .to(detailItems, { autoAlpha: 1, y: 0, duration: 0.32 }, 2.48)
-        .to(ctaItems, { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.06 }, 2.78)
-        .to(socialItems, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, 3.17);
+        .to(fadeGroup("skills"), { autoAlpha: 1, y: 0, duration: 0.32 }, 2.48)
+        .to(fadeGroup("cta"), { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.06 }, 2.78)
+        .to(fadeGroup("social"), { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, 3.17);
     };
 
     const replayHeroMotion = () => {
@@ -391,16 +367,21 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
       );
     };
 
-    window.addEventListener("languagechange", () => {
-      replayHeroMotion();
-    });
+    // Split the initial translation once. Later selections update text in place.
+    window.addEventListener("languagechange", () => heroTimeline?.progress(1));
 
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) replayHeroMotion();
     });
     window.addEventListener("pagehide", () => heroTimeline?.kill(), { once: true });
 
-    runHeroMotion();
+    window.addEventListener("DOMContentLoaded", async () => {
+      await Promise.race([
+        window.initialLanguage,
+        new Promise((resolve) => setTimeout(resolve, 750)),
+      ]);
+      runHeroMotion();
+    });
     initPageMotion();
   </script>
 </Layout>
@@ -420,6 +401,7 @@ const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "
     filter: blur(16px);
   }
 
+  :global(html.hero-motion-armed #hero-motion [data-hero-split]:not(:has(.hero-word))),
   :global(html.hero-motion-armed #hero-motion .hero-word),
   :global(html.hero-motion-armed #hero-motion [data-hero-fade]) {
     opacity: 0;

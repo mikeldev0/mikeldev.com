@@ -11,12 +11,19 @@ window.t = function (key) {
   return getNested(window.__t, key) || key;
 };
 
+let currentRequest = 0;
+
 async function loadLang(lang) {
   if (!SUPPORTED_LANGS.includes(lang)) lang = "en";
+  const request = ++currentRequest;
+  const res = await fetch(`/locales/${lang}.json`);
+  if (!res.ok) throw new Error(`Could not load locale: ${lang}`);
+  const translations = await res.json();
+  if (request !== currentRequest) return;
+
+  window.__t = translations;
   const label = document.getElementById("current-language-label");
   if (label) label.textContent = lang.toUpperCase();
-  const res = await fetch(`/locales/${lang}.json`);
-  window.__t = await res.json();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     const text = getNested(window.__t, key);
@@ -68,4 +75,6 @@ async function loadLang(lang) {
 
 const preferredLanguage =
   localStorage.getItem("lang") || localStorage.getItem("language") || navigator.language || "es";
-loadLang(preferredLanguage.slice(0, 2).toLowerCase());
+window.initialLanguage = loadLang(preferredLanguage.slice(0, 2).toLowerCase()).catch(() => {
+  // Keep the server-rendered Spanish copy when the locale is unavailable.
+});

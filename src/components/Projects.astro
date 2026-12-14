@@ -7,34 +7,6 @@ import { fetchPinnedRepos, type Project } from "../lib/github-projects";
 const GITHUB_USERNAME = "mikeldev0";
 const INITIAL_VISIBLE_PROJECTS = 3;
 
-const TAG = {
-  JAVA: { name: "Java" },
-  PYTHON: { name: "Python" },
-  JAVASCRIPT: { name: "JavaScript" },
-  BASH: { name: "Bash" },
-  BATCH: { name: "Batch" },
-  HTML: { name: "HTML" },
-  CSS: { name: "CSS" },
-  SASS: { name: "SASS" },
-  TYPESCRIPT: { name: "TypeScript" },
-  REACT: { name: "React" },
-  ANGULAR: { name: "Angular" },
-  SPRING_BOOT: { name: "Spring Boot" },
-  NODE_JS: { name: "Node.js" },
-  EXPRESS: { name: "Express" },
-  MYSQL: { name: "MySQL" },
-  DOCKER: { name: "Docker" },
-  GITHUB: { name: "GitHub" },
-  GITLAB: { name: "GitLab" },
-  JIRA: { name: "Jira" },
-  BDD: { name: "BDD" },
-  ASTRO: { name: "Astro" },
-  PHP: { name: "PHP" },
-  VB_NET: { name: "VB.NET" },
-  ANDROID: { name: "Android" },
-  IOS: { name: "iOS" },
-};
-
 const STATIC_PROJECTS: Project[] = [
   {
     github: "https://github.com/mikeldev0/proyectosJS",
@@ -42,14 +14,14 @@ const STATIC_PROJECTS: Project[] = [
     title: "Vanilla JS Tools & Experiments",
     description:
       "Colección de herramientas web y experimentos prácticos construidos con JavaScript vanilla. Incluye desde chatbots con WebGPU hasta utilidades de productividad y juegos ligeros.",
-    tags: [TAG.JAVASCRIPT, TAG.ASTRO],
+    tags: [{ name: "JavaScript" }, { name: "Astro" }],
   },
   {
     github: "https://github.com/mikeldev0/woofandwork",
     title: "Woof & Work Platform",
     description:
       "Infraestructura digital para agencia de marketing especializada. Enfoque en performance, SEO técnico y conversión mediante arquitectura de componentes modulares.",
-    tags: [TAG.REACT, TAG.TYPESCRIPT],
+    tags: [{ name: "React" }, { name: "TypeScript" }],
     link: "https://m.mikeldev.com/woofandwork",
   },
   {
@@ -57,18 +29,13 @@ const STATIC_PROJECTS: Project[] = [
     description:
       "Implementación de chatbot con modelos de lenguaje ejecutados en el cliente vía WebGPU. Investigación sobre privacidad en IA y computación distribuida en el navegador.",
     github: "https://github.com/mikeldev0/WebLLM-local",
-    tags: [TAG.JAVASCRIPT, TAG.TYPESCRIPT],
+    tags: [{ name: "JavaScript" }, { name: "TypeScript" }],
     link: "https://m.mikeldev.com/chat",
   },
 ];
 
 const pins = await fetchPinnedRepos(GITHUB_USERNAME, env.githubToken, env.githubUrl);
 const PROJECTS = pins.length ? pins : STATIC_PROJECTS;
-
-const getRepositoryUrl = (github?: string) => {
-  if (!github) return undefined;
-  return github.startsWith("http") ? github : `https://github.com/${GITHUB_USERNAME}${github}`;
-};
 
 const visibleProjectCount = Math.min(INITIAL_VISIBLE_PROJECTS, PROJECTS.length);
 const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
@@ -77,7 +44,6 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
 <div id="projects-list" class="flex flex-col gap-y-24">
   {
     PROJECTS.map(({ title, description, link, github, image, tags }, index) => {
-      const repositoryUrl = getRepositoryUrl(github);
       const isInitiallyHidden = index >= visibleProjectCount;
 
       return (
@@ -135,9 +101,9 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
                   <span class="sr-only">: {title}</span>
                 </a>
               )}
-              {repositoryUrl && (
+              {github && (
                 <a
-                  href={repositoryUrl}
+                  href={github}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="project-link inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
@@ -290,9 +256,6 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (!button || hiddenProjects.length === 0) return;
-    if (button.dataset.projectsRevealReady === "true") return;
-
-    button.dataset.projectsRevealReady = "true";
 
     const expandProjects = () => {
       hiddenProjects.forEach((project, index) => {
@@ -382,8 +345,6 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
     items.forEach((item) => observer.observe(item));
   };
 
-  document.addEventListener("astro:page-load", initProjectMotion);
-  document.addEventListener("astro:page-load", initShowMoreProjects);
   initShowMoreProjects();
   initProjectMotion();
 </script>

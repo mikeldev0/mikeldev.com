@@ -14,6 +14,8 @@ test("pinned projects preserve GitHub order and usable results on partial errors
   const nodes = [
     { ...repo("swiss-open-data-mcp"), homepageUrl: "https://swissdatamcp.ch", languages: null },
     null,
+    { ...repo("bad-link"), url: "javascript:void(0)" },
+    { ...repo("no-homepage"), homepageUrl: "data:text/html,test" },
     { ...repo("private"), isPrivate: true },
     { ...repo("proyectosJS"), languages: { nodes: [null, { name: "JavaScript" }] } },
   ];
@@ -28,12 +30,13 @@ test("pinned projects preserve GitHub order and usable results on partial errors
   assert.deepEqual(JSON.parse(options.body).variables, { login: "mikeldev0", first: 6 });
   assert.deepEqual(
     pins.map((pin) => pin.title),
-    ["swiss-open-data-mcp", "proyectosJS"]
+    ["swiss-open-data-mcp", "no-homepage", "proyectosJS"]
   );
   assert.equal(pins[0].link, "https://swissdatamcp.ch");
   assert.deepEqual(pins[0].tags, []);
-  assert.equal(pins[1].link, "https://m.mikeldev.com/proyectos");
-  assert.deepEqual(pins[1].tags, [{ name: "JavaScript" }]);
+  assert.equal(pins[1].link, undefined);
+  assert.equal(pins[2].link, "https://m.mikeldev.com/proyectos");
+  assert.deepEqual(pins[2].tags, [{ name: "JavaScript" }]);
 });
 
 test("static fallback remains available without credentials or when GitHub fails", async (t) => {

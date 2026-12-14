@@ -65,13 +65,19 @@ const SHORT_LINKS: Record<string, string> = {
   "mikeldev0/WebLLM-local": "https://m.mikeldev.com/chat",
 };
 
+function webUrl(value: string | null) {
+  if (!value) return undefined;
+  const url = URL.parse(value);
+  return url?.protocol === "https:" || url?.protocol === "http:" ? value : undefined;
+}
+
 function normalizeRepository(repo: GitHubRepository): Project {
   return {
     title: repo.name,
     description: repo.description || repo.nameWithOwner,
     github: repo.url,
-    link: SHORT_LINKS[repo.nameWithOwner] ?? (repo.homepageUrl || undefined),
-    image: repo.openGraphImageUrl || undefined,
+    link: SHORT_LINKS[repo.nameWithOwner] ?? webUrl(repo.homepageUrl),
+    image: webUrl(repo.openGraphImageUrl),
     tags: (repo.languages?.nodes ?? []).filter((tag): tag is Tag => Boolean(tag?.name)),
   };
 }
@@ -100,7 +106,7 @@ export async function fetchPinnedRepos(
     const { data } = (await response.json()) as GitHubPinnedReposResponse;
     return (data?.user?.pinnedItems?.nodes ?? [])
       .filter((repo): repo is GitHubRepository =>
-        Boolean(repo?.name && repo.url && !repo.isPrivate)
+        Boolean(repo?.name && webUrl(repo.url) && !repo.isPrivate)
       )
       .map(normalizeRepository);
   } catch {

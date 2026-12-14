@@ -13,6 +13,8 @@ window.t = function (key) {
 
 async function loadLang(lang) {
   if (!SUPPORTED_LANGS.includes(lang)) lang = "en";
+  const label = document.getElementById("current-language-label");
+  if (label) label.textContent = lang.toUpperCase();
   const res = await fetch(`/locales/${lang}.json`);
   window.__t = await res.json();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -64,19 +66,6 @@ async function loadLang(lang) {
   window.dispatchEvent(new CustomEvent("languagechange", { detail: { lang } }));
 }
 
-function initLang() {
-  let lang = localStorage.getItem("lang") || navigator.language.slice(0, 2) || "es";
-  if (!SUPPORTED_LANGS.includes(lang)) lang = "en";
-  const selector = document.getElementById("language-selector");
-  if (selector) {
-    selector.value = lang;
-    selector.addEventListener("change", (e) => {
-      const newLang = e.target.value;
-      localStorage.setItem("lang", newLang);
-      loadLang(newLang);
-    });
-  }
-  loadLang(lang);
-}
-
-initLang();
+const preferredLanguage =
+  localStorage.getItem("lang") || localStorage.getItem("language") || navigator.language || "es";
+loadLang(preferredLanguage.slice(0, 2).toLowerCase());

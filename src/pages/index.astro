@@ -62,7 +62,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
               </span>
             </h1>
             <div
-              class="flex max-w-full items-center gap-x-2.5 text-[11px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400/90 uppercase"
+              class="flex max-w-full items-center gap-x-2.5 text-[11px] font-bold tracking-widest text-emerald-700 dark:text-emerald-400/90 uppercase"
             >
               <span
                 class="hero-availability-dot relative flex h-2 w-2"
@@ -134,7 +134,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
           </div>
         </div>
 
-        <nav class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
+        <nav aria-label="Redes y contacto" class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
           <a
             href="https://m.mikeldev.com/github"
             target="_blank"
@@ -383,7 +383,6 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
       replayHeroMotion();
     });
 
-    document.addEventListener("astro:after-swap", replayHeroMotion);
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) replayHeroMotion();
     });

@@ -1,13 +1,14 @@
 ---
-import ExperienceItem from "./ExperienceItem.astro";
+import ExperienceItem from "@/components/ExperienceItem.astro";
+import es from "@public/locales/es.json";
 
 const EXPERIENCES = [
   {
-    date: "Octubre 2025 - Octubre 2026",
+    date: es.experience.biodatup.date,
     dateKey: "experience.biodatup.date",
-    title: "Software Developer | Biodatup",
+    title: es.experience.biodatup.title,
     titleKey: "experience.biodatup.title",
-    description: `Como <strong>Software Developer/Engineer</strong> en Biodatup, colaboré en la construcción de su <strong>plataforma de ensayos clínicos</strong>, desarrollando servicios backend con <strong>Django</strong> y experiencias frontend modernas en <strong>React</strong>. También diseñé <strong>modelos de datos relacionales</strong> y consultas SQL que ofrecen información fiable para los equipos clínicos y de producto.`,
+    description: es.experience.biodatup.description,
     descriptionKey: "experience.biodatup.description",
     link: "https://www.biodatup.com/",
     isFirst: true,

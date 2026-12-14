@@ -13,7 +13,7 @@ const LANGUAGES = [
 <div class="relative ml-1 mr-1">
   <button
     id="language-toggle-btn"
-    class="appearance-none border-none flex items-center gap-x-1 hover:scale-110 transition-transform text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 group"
+    class="appearance-none border-none flex items-center gap-x-1 min-h-11 min-w-11 justify-center motion-safe:hover:scale-110 motion-safe:transition-transform text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 group"
     aria-controls="languages-menu"
     aria-expanded="false"
   >
@@ -26,7 +26,7 @@ const LANGUAGES = [
   </button>
   <div
     id="languages-menu"
-    class="absolute hidden scale-80 top-8 right-0 text-sm p-1.5 min-w-[8rem] rounded-lg border border-zinc-200 bg-white/95 dark:bg-zinc-900/95 dark:border-zinc-800 shadow-xl shadow-zinc-900/5 dark:shadow-black/20 backdrop-blur-md"
+    class="absolute hidden top-full mt-1 right-0 text-sm p-1.5 min-w-[8rem] rounded-lg border border-zinc-200 bg-white/95 dark:bg-zinc-900/95 dark:border-zinc-800 shadow-xl shadow-zinc-900/5 dark:shadow-black/20 backdrop-blur-md"
   >
     <ul class="flex flex-col gap-0.5">
       {
@@ -35,7 +35,7 @@ const LANGUAGES = [
             <button
               type="button"
               lang={lang.code}
-              class="languages-menu-option px-3 py-1.5 w-full text-left font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md transition-colors"
+              class="languages-menu-option min-h-11 px-3 py-1.5 w-full text-left font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md transition-colors"
             >
               {lang.label}
             </button>

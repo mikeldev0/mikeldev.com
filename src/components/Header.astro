@@ -213,7 +213,7 @@ const navItems = [
       transition: clip-path 380ms cubic-bezier(0.33, 1, 0.68, 1);
       clip-path: inset(0);
     }
-    dialog:not([open]) .menu-surface {
+    dialog:is(:not([open]), [data-closing]) .menu-surface {
       clip-path: inset(0 0 100%);
       pointer-events: none;
     }
@@ -277,12 +277,35 @@ const navItems = [
     }
     burger.focus({ preventScroll: true });
   }
-  function closeMenu() {
-    if (!menu?.open || !home) return;
-    moveButton(home, false);
-    menu.close();
-    if (snow) snowHome?.insertBefore(snow, snowNext ?? null);
-    burger?.focus({ preventScroll: true });
+  function closeMenu(animate = true) {
+    if (!menu?.open || !home || !burger) return;
+    if (animate && menu.hasAttribute("data-closing")) return;
+
+    const finish = () => {
+      menu.removeAttribute("data-closing");
+      menu.close();
+      moveButton(home, false);
+      movement?.cancel();
+      if (snow) snowHome?.insertBefore(snow, snowNext ?? null);
+    };
+    if (!animate || reducedMotion.matches || !home.getBoundingClientRect().width) {
+      finish();
+      return;
+    }
+    const before = burger.getBoundingClientRect();
+    const after = home.getBoundingClientRect();
+    movement?.cancel();
+    menu.setAttribute("data-closing", "");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    movement = burger.animate(
+      [
+        { transform: "none" },
+        { transform: `translate(${after.x - before.x}px, ${after.y - before.y}px)` },
+      ],
+      { duration: 380, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" }
+    );
+    movement.finished.then(finish, () => undefined);
   }
   burger?.addEventListener("click", (event) => {
     if (!menu || !openSlot) return;
@@ -301,7 +324,7 @@ const navItems = [
     if (event.target instanceof Element && event.target.closest("a")) closeMenu();
   });
   matchMedia("(min-width: 1024px)").addEventListener("change", ({ matches }) => {
-    if (matches) closeMenu();
+    if (matches) closeMenu(false);
   });
 
   let compact = false;

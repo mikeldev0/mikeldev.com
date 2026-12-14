@@ -13,6 +13,12 @@
       "skillPath": "skills/email-best-practices/SKILL.md",
       "computedHash": "c7218333381fa335b8a912bd55b3bb58b5b567a174f9e1d8b41940ff82f1a6b6"
     },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "892829bab7c46ccb20b2333ec2788b69e41dc1259202f1c7fa712be4748dd783"
+    },
     "react-email": {
       "source": "resend/resend-skills",
       "sourceType": "github",

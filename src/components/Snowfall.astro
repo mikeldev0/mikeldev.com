@@ -1,5 +1,6 @@
 <canvas
   id="holiday-snowfall"
+  hidden
   aria-hidden="true"
   tabindex="-1"
   class="pointer-events-none fixed inset-0 z-[-1] mix-blend-screen opacity-80"></canvas>
@@ -7,9 +8,10 @@
 <script>
   const SNOWFLAKE_COUNT = 120;
   const canvas = document.getElementById("holiday-snowfall") as HTMLCanvasElement | null;
+  const toggle = document.querySelector<HTMLButtonElement>("#holiday-snow-toggle");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (canvas && !prefersReducedMotion.matches) {
+  if (canvas && toggle) {
     const context = canvas.getContext("2d");
     const snowflakes: Array<{
       x: number;
@@ -18,7 +20,14 @@
       speed: number;
       drift: number;
     }> = [];
-    let animationFrame = 0;
+    let animationFrame: number | null = null;
+    const preferenceKey = "holiday-snowfall";
+    let enabled = true;
+    try {
+      enabled = localStorage.getItem(preferenceKey) !== "off";
+    } catch {
+      // The control still works for the current page if storage is unavailable.
+    }
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -70,18 +79,40 @@
       createSnowflakes();
     };
 
-    resize();
-    createSnowflakes();
-    draw();
+    const stop = () => {
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      canvas.hidden = true;
+      window.removeEventListener("resize", handleResize);
+    };
 
-    window.addEventListener("resize", handleResize);
-    window.addEventListener(
-      "pagehide",
-      () => {
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        window.removeEventListener("resize", handleResize);
-      },
-      { once: true }
-    );
+    const sync = () => {
+      const active = enabled && !prefersReducedMotion.matches && !!context;
+      toggle.hidden = prefersReducedMotion.matches || !context;
+      toggle.setAttribute("aria-pressed", String(active));
+
+      if (!active) {
+        stop();
+      } else if (animationFrame === null) {
+        handleResize();
+        canvas.hidden = false;
+        draw();
+        window.addEventListener("resize", handleResize);
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      enabled = !enabled;
+      try {
+        localStorage.setItem(preferenceKey, enabled ? "on" : "off");
+      } catch {
+        // Keep the in-memory preference.
+      }
+      sync();
+    });
+    prefersReducedMotion.addEventListener("change", sync);
+    window.addEventListener("pagehide", stop);
+    window.addEventListener("pageshow", sync);
+    sync();
   }
 </script>

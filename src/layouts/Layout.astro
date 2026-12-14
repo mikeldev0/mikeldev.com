@@ -165,7 +165,7 @@ const structuredData = {
   <body class:list={[{ "holiday-season": showHolidayEffects }]}>
     <Background />
     {showHolidayEffects && <Snowfall />}
-    <Header />
+    <Header showHolidayEffects={showHolidayEffects} />
     <ScrollLinkedAvatar />
     <slot />
     <script src="/i18n.js" defer is:inline></script>

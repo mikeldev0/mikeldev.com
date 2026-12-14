@@ -137,7 +137,7 @@ Clients should use the OpenAPI-described versioned read-only endpoint for machin
 - [llms.txt](${SITE_URL}/llms.txt)
 - [sitemap.xml](${SITE_URL}/sitemap.xml)
 - [robots.txt](${SITE_URL}/robots.txt)
-- [Portfolio source](https://github.com/mikeldev0/portfolio-dev)
+- [Portfolio source](https://github.com/mikeldev0/mikeldev.com)
 - [GitHub profile](https://github.com/mikeldev0)
 `,
 };

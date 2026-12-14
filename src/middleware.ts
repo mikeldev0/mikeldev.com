@@ -79,8 +79,7 @@ function discoveryResponse(pathname: string, origin: string, method: string) {
   return null;
 }
 
-function withNegotiationHeaders(response: Response, markdownPath: string | null) {
-  const headers = new Headers(response.headers);
+function addNegotiationHeaders(headers: Headers, markdownPath: string | null) {
   appendVary(headers);
 
   const links = [
@@ -95,20 +94,15 @@ function withNegotiationHeaders(response: Response, markdownPath: string | null)
 
   const existingLink = headers.get("Link");
   headers.set("Link", existingLink ? `${existingLink}, ${links.join(", ")}` : links.join(", "));
-
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
 }
 
-function withHtmlNoTransform(response: Response) {
-  if (!response.headers.get("Content-Type")?.includes("text/html")) return response;
+function withPageHeaders(response: Response, markdownPath?: string | null) {
+  const isHtml = response.headers.get("Content-Type")?.includes("text/html");
+  if (!isHtml && markdownPath === undefined) return response;
 
   const headers = new Headers(response.headers);
-  const cacheControl = headers.get("Cache-Control");
-  headers.set("Cache-Control", cacheControl ? `${cacheControl}, no-transform` : "no-transform");
+  if (isHtml) headers.append("Cache-Control", "no-transform");
+  if (markdownPath !== undefined) addNegotiationHeaders(headers, markdownPath);
 
   return new Response(response.body, {
     status: response.status,
@@ -135,7 +129,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const markdown = markdownForPath(context.url.pathname);
-  const markdownPath = markdownPathFor(context.url.pathname);
   const accept = context.request.headers.get("Accept");
 
   if (markdown) {
@@ -151,11 +144,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
       return response;
     }
 
-    return withNegotiationHeaders(withHtmlNoTransform(await next()), markdownPath);
+    return withPageHeaders(await next(), markdownPathFor(context.url.pathname));
   }
 
-  const response = withHtmlNoTransform(await next());
-  if (response.status !== 404) return response;
+  const response = await next();
+  if (response.status !== 404) return withPageHeaders(response);
 
   if (context.url.pathname.startsWith("/api/")) {
     return apiNotFound(context.url.pathname, method);
@@ -171,5 +164,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return notFound;
   }
 
-  return withNegotiationHeaders(response, null);
+  return withPageHeaders(response, null);
 });

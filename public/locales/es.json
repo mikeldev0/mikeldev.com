@@ -10,12 +10,8 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Desarrollador Full Stack — Laravel · Vue/Nuxt · React/Next.js",
-    "skillsLabel": "Stack técnico",
-    "signalBackend": "Backend Architecture",
-    "signalFullStack": "Full Stack Delivery",
-    "signalAi": "AI & Automation",
-    "signalData": "Data Engineering"
+    "description": "Ingeniero de software especializado en backend, aplicaciones web y agentes de IA",
+    "skillsLabel": "Stack técnico"
   },
   "chat": {
     "launcher": "Pregúntame",
@@ -41,14 +37,14 @@
     "about": "Sobre mí"
   },
   "about": {
-    "content": "Soy <strong>Mikel Echeverria</strong>, <strong>Desarrollador Full Stack</strong>. Mi enfoque combina rigor técnico con comunicación efectiva para construir sistemas escalables end-to-end. Además, exploro continuamente la <strong>Inteligencia Artificial</strong> y los <strong>modelos generativos</strong> para desarrollar soluciones robustas que optimicen procesos y aporten valor real."
+    "content": "Soy <strong>Mikel Echeverria</strong>, ingeniero de software en Pamplona. Diseño <strong>APIs con Python y Django</strong> y desarrollo aplicaciones con React y Next.js. En BioDatup trabajé en una plataforma de ensayos clínicos. En mis proyectos conecto <strong>agentes de IA con herramientas mediante MCP</strong>. Diseño flujos de trabajo en los que el agente puede consultar datos y citar la fuente o proponer una acción para que una persona la revise."
   },
   "experience": {
     "moreInfo": "Más información",
     "biodatup": {
       "date": "Octubre 2025 - Octubre 2026",
-      "title": "Software Developer | Biodatup",
-      "description": "Como <strong>Software Developer/Engineer</strong> en Biodatup, colaboré en la construcción de su <strong>plataforma de ensayos clínicos</strong>, desarrollando servicios backend con <strong>Django</strong> y experiencias frontend modernas en <strong>React</strong>. También diseñé <strong>modelos de datos relacionales</strong> y consultas SQL que ofrecen información fiable para los equipos clínicos y de producto."
+      "title": "Software Developer | BioDatup",
+      "description": "Desarrollé <strong>flujos de trabajo con agentes de IA</strong> para automatizar el análisis de protocolos de ensayos clínicos, validar los datos extraídos y señalar discrepancias para su revisión. También desarrollé servicios con <strong>Django</strong> e interfaces con <strong>React</strong> y diseñé modelos de datos relacionales y consultas SQL para los equipos clínicos y de producto."
     },
     "codetec": {
       "date": "Enero 2025 - Septiembre 2025",

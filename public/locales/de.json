@@ -10,12 +10,8 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Full-Stack-Entwickler — Laravel · Vue/Nuxt · React/Next.js",
-    "skillsLabel": "Technische Kenntnisse",
-    "signalBackend": "Backend Architecture",
-    "signalFullStack": "Full Stack Delivery",
-    "signalAi": "AI & Automation",
-    "signalData": "Data Engineering"
+    "description": "Softwareentwickler für Backend, Webanwendungen und KI-Agenten",
+    "skillsLabel": "Technische Kenntnisse"
   },
   "chat": {
     "launcher": "Frag mich",
@@ -41,14 +37,14 @@
     "about": "Über mich"
   },
   "about": {
-    "content": "Ich bin <strong>Mikel Echeverria</strong>, <strong>Full-Stack-Entwickler</strong>. Ich kombiniere technische Strenge mit effektiver Kommunikation, um skalierbare End-to-End-Systeme zu entwickeln. Darüber hinaus erforsche ich kontinuierlich <strong>Künstliche Intelligenz</strong> und <strong>generative Modelle</strong>, um robuste Lösungen zu entwickeln, die Prozesse optimieren und echten Mehrwert bieten."
+    "content": "Ich bin <strong>Mikel Echeverria</strong>, Softwareentwickler in Pamplona, Spanien. Ich entwickle <strong>APIs mit Python und Django</strong> und Webanwendungen mit React und Next.js. Bei BioDatup habe ich an einer Plattform für klinische Studien mitgearbeitet. Über MCP verbinde ich <strong>KI-Agenten mit Werkzeugen</strong>. Ich entwickle Workflows, in denen Agenten Daten abfragen und Quellen angeben oder eine Aktion zur menschlichen Prüfung vorschlagen."
   },
   "experience": {
     "moreInfo": "Details",
     "biodatup": {
       "date": "Okt 2025 - Okt 2026",
-      "title": "Software Developer | Biodatup",
-      "description": "Entwicklung einer <strong>Plattform für klinische Studien</strong>. Implementierung von Backend-Services mit <strong>Django</strong> und modernen <strong>React</strong>-Interfaces. Design von <strong>relationalen Datenmodellen</strong> und SQL-Workflows für klinische Teams."
+      "title": "Software Developer | BioDatup",
+      "description": "Ich entwickelte <strong>Workflows mit KI-Agenten</strong>, die Prüfpläne klinischer Studien automatisch analysieren, extrahierte Daten validieren und Unstimmigkeiten zur Überprüfung markieren. Außerdem entwickelte ich Backend-Dienste mit <strong>Django</strong>, Benutzeroberflächen mit <strong>React</strong> sowie relationale Datenmodelle und SQL-Abfragen für die klinischen Teams und das Produktteam."
     },
     "codetec": {
       "date": "Jan 2025 - Sep 2025",

@@ -8,8 +8,8 @@
       "namespace_id": "26082201",
       "simple": {
         "limit": 120,
-        "period": 60
-      }
-    }
-  ]
+        "period": 60,
+      },
+    },
+  ],
 }

@@ -4,6 +4,7 @@
 
 <button
   id="to-top-button"
+  disabled
   title="Volver al Inicio de la Página"
   aria-label="Ir arriba"
   class="group pointer-events-none fixed bottom-6 right-6 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full border border-zinc-200 bg-white/80 text-zinc-500 opacity-0 shadow-lg backdrop-blur-md transition-all duration-500 ease-out hover:scale-105 hover:border-zinc-300 hover:text-zinc-900 active:scale-95 dark:border-zinc-800 dark:bg-zinc-950/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 dark:focus:ring-offset-zinc-950 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14"
@@ -31,11 +32,13 @@
 
 <script>
   function initScrollTop() {
-    const btn = document.getElementById("to-top-button");
+    const btn = document.querySelector<HTMLButtonElement>("#to-top-button");
     if (!btn) return;
 
     const updateBtn = () => {
       const shouldShow = window.scrollY > 400;
+      if (btn.disabled === !shouldShow) return;
+      btn.disabled = !shouldShow;
       btn.classList.toggle("opacity-0", !shouldShow);
       btn.classList.toggle("pointer-events-none", !shouldShow);
       btn.classList.toggle("translate-y-4", !shouldShow);
@@ -43,7 +46,10 @@
     };
 
     const scrollToTop = () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({
+        top: 0,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
     };
 
     btn.addEventListener("click", scrollToTop);
@@ -51,6 +57,5 @@
     updateBtn();
   }
 
-  document.addEventListener("astro:page-load", initScrollTop);
   initScrollTop();
 </script>

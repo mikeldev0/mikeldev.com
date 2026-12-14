@@ -52,7 +52,7 @@ const [role, company] = title.includes("|") ? title.split("|").map((s) => s.trim
         <div class="mt-4 flex flex-wrap gap-x-3 gap-y-2 items-center">
           {tags.map((tag, index) => (
             <>
-              <span class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--primary)] hover:text-[var(--ink)] transition-colors cursor-default">
+              <span class="text-[11px] font-black uppercase tracking-[0.15em] text-[var(--primary)] hover:text-[var(--ink)] transition-colors cursor-default">
                 {tag}
               </span>
               {index < tags.length - 1 && (
@@ -77,7 +77,7 @@ const [role, company] = title.includes("|") ? title.split("|").map((s) => s.trim
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-muted)] hover:text-[var(--primary)] transition-colors group/link"
+            class="-my-3 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-muted)] hover:text-[var(--primary)] transition-colors group/link"
           >
             <span data-i18n="experience.moreInfo">Detalles</span>
             <span class="sr-only"> sobre {company || role}</span>

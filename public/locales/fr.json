@@ -10,12 +10,8 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Développeur Full-Stack — Laravel · Vue/Nuxt · React/Next.js",
-    "skillsLabel": "Compétences techniques",
-    "signalBackend": "Backend Architecture",
-    "signalFullStack": "Full Stack Delivery",
-    "signalAi": "AI & Automation",
-    "signalData": "Data Engineering"
+    "description": "Ingénieur logiciel spécialisé en backend, applications web et agents IA",
+    "skillsLabel": "Compétences techniques"
   },
   "chat": {
     "launcher": "Me demander",
@@ -41,14 +37,14 @@
     "about": "À propos"
   },
   "about": {
-    "content": "Je suis <strong>Mikel Echeverria</strong>, <strong>développeur full-stack</strong>. J'associe rigueur technique et communication efficace pour construire des systèmes évolutifs de bout en bout. De plus, j'explore continuellement l'<strong>Intelligence Artificielle</strong> et les <strong>modèles génératifs</strong> pour développer des solutions robustes qui optimisent les processus et apportent une réelle valeur."
+    "content": "Je suis <strong>Mikel Echeverria</strong>, ingénieur logiciel à Pampelune, en Espagne. Je conçois des <strong>API avec Python et Django</strong> et des applications web avec React et Next.js. Chez BioDatup, j’ai contribué à une plateforme d’essais cliniques. Je connecte des <strong>agents IA à des outils via MCP</strong>. Je conçois des flux de travail où les agents peuvent consulter des données et citer leurs sources ou proposer une action à valider par une personne."
   },
   "experience": {
     "moreInfo": "Détails",
     "biodatup": {
       "date": "Oct 2025 - Oct 2026",
-      "title": "Software Developer | Biodatup",
-      "description": "Construction d'une <strong>plateforme d'essais cliniques</strong>. Développement de services backend avec <strong>Django</strong> et interfaces modernes en <strong>React</strong>. Conception de <strong>modèles de données relationnels</strong>."
+      "title": "Software Developer | BioDatup",
+      "description": "J’ai conçu des <strong>flux de travail avec des agents IA</strong> pour automatiser l’analyse des protocoles d’essais cliniques, valider les données extraites et signaler les incohérences à vérifier. J’ai aussi développé des services <strong>Django</strong> et des interfaces <strong>React</strong>, ainsi que des modèles de données relationnels et des requêtes SQL pour les équipes cliniques et produit."
     },
     "codetec": {
       "date": "Jan 2025 - Sep 2025",

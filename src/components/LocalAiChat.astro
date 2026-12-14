@@ -8,16 +8,18 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
 <button
   id="local-ai-launcher"
   type="button"
-  class="fixed bottom-4 right-4 z-50 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--primary)] px-4 text-xs font-bold text-[var(--bg)] transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] active:translate-y-0 sm:bottom-24 sm:right-8"
-  aria-label="Preguntar al asistente local"
-  data-i18n-aria-label="chat.launcherLabel"
+  class="fixed bottom-20 right-6 z-50 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--primary)] px-4 text-xs font-bold text-[var(--bg)] transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] active:translate-y-0 sm:bottom-24 sm:right-8"
+  aria-describedby="local-ai-description"
   aria-controls="local-ai-panel"
   aria-expanded="false"
   aria-hidden="true"
   hidden
 >
   <SparklesIcon class="size-4" />
-  <span class="hidden sm:inline" data-i18n="chat.launcher">Pregúntame</span>
+  <span id="local-ai-description" hidden data-i18n="chat.launcherLabel"
+    >Preguntar al asistente local</span
+  >
+  <span class="sr-only sm:not-sr-only" data-i18n="chat.launcher">Pregúntame</span>
 </button>
 
 <section
@@ -47,7 +49,7 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
         </h2>
         <p
           id="local-ai-status"
-          class="truncate text-[10px] text-[var(--ink-muted)]"
+          class="truncate text-[11px] text-[var(--ink-muted)]"
           role="status"
           aria-live="polite"
           data-i18n="chat.ready"
@@ -112,7 +114,7 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
     </div>
     <p
       id="local-ai-disclaimer"
-      class="mt-2 px-1 text-[10px] leading-4 text-[var(--ink-muted)]"
+      class="mt-2 px-1 text-[11px] leading-4 text-[var(--ink-muted)]"
       data-i18n="chat.disclaimer"
     >
       Las respuestas se generan localmente en Chrome con el contenido visible de esta web.
@@ -132,12 +134,6 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
   import { createLocalAssistantPrompt } from "../lib/local-ai/prompt";
   import { renderSimpleMarkdown } from "../lib/local-ai/simple-markdown";
 
-  type TranslationFunction = (key: string) => string;
-
-  type TranslationWindow = Window & {
-    t?: TranslationFunction;
-  };
-
   const launcher = document.getElementById("local-ai-launcher");
   const panel = document.getElementById("local-ai-panel");
   const closeButton = document.getElementById("local-ai-close");
@@ -151,7 +147,6 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
   let sessionPromise: Promise<LanguageModelSession> | null = null;
   let currentAbortController: AbortController | null = null;
   let isSending = false;
-  let initialized = false;
   let isReady = false;
   let sessionVersion = 0;
   let panelTween: gsap.core.Tween | null = null;
@@ -172,7 +167,7 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
   };
 
   function translate(key: string): string {
-    const translator = (window as TranslationWindow).t;
+    const translator = window.t;
     const translated = translator?.(key);
 
     return translated && translated !== key ? translated : fallbackTranslations[key] || key;
@@ -368,6 +363,7 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
     panelTween?.kill();
     panelTween = null;
 
+    if (panel) panel.inert = !visible;
     panel?.setAttribute("aria-hidden", String(!visible));
     launcher?.setAttribute("aria-expanded", String(visible));
     setLauncherVisibility(!visible && isReady);
@@ -399,6 +395,7 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
       window.setTimeout(() => input?.focus(), 0);
       void ensureSession();
     } else if (panel) {
+      launcher?.focus();
       const hidePanel = () => {
         panel.classList.add("hidden");
         panel.classList.remove("flex");
@@ -539,11 +536,13 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
   }
 
   function bindInteractions(): void {
-    if (initialized || !launcher || !form || !input) return;
-    initialized = true;
+    if (!launcher || !form || !input) return;
 
     launcher.addEventListener("click", () => {
       if (isReady) setPanelVisibility(true);
+    });
+    panel?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setPanelVisibility(false);
     });
     closeButton?.addEventListener("click", () => setPanelVisibility(false));
     form.addEventListener("submit", (event) => {
@@ -586,7 +585,6 @@ import SparklesIcon from "../icons/SparklesIcon.astro";
     resetSession();
   });
 
-  document.addEventListener("astro:page-load", () => void initLocalAiChat(), { once: true });
   void initLocalAiChat();
 </script>
 

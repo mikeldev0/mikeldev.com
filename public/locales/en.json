@@ -10,12 +10,8 @@
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Full-Stack Developer — Laravel · Vue/Nuxt · React/Next.js",
-    "skillsLabel": "Technical skills",
-    "signalBackend": "Backend Architecture",
-    "signalFullStack": "Full Stack Delivery",
-    "signalAi": "AI & Automation",
-    "signalData": "Data Engineering"
+    "description": "Software engineer specializing in backend systems, web apps and AI agents",
+    "skillsLabel": "Technical skills"
   },
   "chat": {
     "launcher": "Ask me",
@@ -41,14 +37,14 @@
     "about": "About me"
   },
   "about": {
-    "content": "I'm <strong>Mikel Echeverria</strong>, a <strong>Full-Stack Developer</strong>. I combine technical rigor with effective communication to build scalable end-to-end systems. Furthermore, I continuously explore <strong>Artificial Intelligence</strong> and <strong>generative models</strong> to develop robust solutions that optimize processes and provide real value."
+    "content": "I’m <strong>Mikel Echeverria</strong>, a software engineer based in Pamplona, Spain. I build <strong>APIs with Python and Django</strong> and web applications with React and Next.js. At BioDatup, I worked on a clinical trials platform. I connect <strong>AI agents to tools through MCP</strong>. I design workflows where agents can query data and cite their sources or propose an action for human review."
   },
   "experience": {
     "moreInfo": "More information",
     "biodatup": {
       "date": "October 2025 - October 2026",
-      "title": "Software Developer | Biodatup",
-      "description": "As a <strong>Software Developer/Engineer</strong> at Biodatup, I helped build its <strong>clinical trial platform</strong> by delivering backend services with <strong>Django</strong> and crafting modern <strong>React</strong> interfaces. I also designed <strong>relational data models</strong> and SQL workflows that provide reliable insights for clinical and product teams."
+      "title": "Software Developer | BioDatup",
+      "description": "I built <strong>agentic AI workflows</strong> to automate clinical trial protocol analysis, validate extracted data and flag discrepancies for review. I also developed <strong>Django</strong> services and <strong>React</strong> interfaces and designed relational data models and SQL queries for clinical and product teams."
     },
     "codetec": {
       "date": "January 2025 - September 2025",

@@ -7,7 +7,7 @@ export const AI_CATALOG_MEDIA_TYPE = "application/ai-catalog+json";
 export const API_CATALOG_MEDIA_TYPE =
   'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
 export const REPOSITORY_INSTRUCTIONS_URL =
-  "https://github.com/mikeldev0/portfolio-dev/blob/main/AGENTS.md";
+  "https://github.com/mikeldev0/mikeldev.com/blob/main/AGENTS.md";
 
 function originFor(value) {
   return new URL(value).origin;
@@ -109,6 +109,6 @@ The public profile API is read-only and rate-limited. Respect RateLimit-Policy a
 - API catalog: /.well-known/api-catalog
 - AI catalog: /.well-known/ai-catalog.json
 - Sitemap: /sitemap.xml
-- Repository: https://github.com/mikeldev0/portfolio-dev
+- Repository: https://github.com/mikeldev0/mikeldev.com
 - Repository agent instructions: ${REPOSITORY_INSTRUCTIONS_URL}
 `;

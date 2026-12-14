@@ -1,8 +1,4 @@
-import { z } from "zod";
-
-export const INQUIRY_VALUES = ["project", "collaboration", "job", "support", "other"] as const;
-
-export const TIMELINE_VALUES = ["", "asap", "1-3", "3-6", "flexible"] as const;
+import { z } from "zod/mini";
 
 export const INQUIRY_OPTIONS = [
   { value: "", label: "Selecciona...", i18nKey: "form.selectDefault" },
@@ -21,22 +17,34 @@ export const TIMELINE_OPTIONS = [
   { value: "flexible", label: "Flexible", i18nKey: "form.timelineFlexible" },
 ] as const;
 
+const inquiryValues = INQUIRY_OPTIONS.map(({ value }) => value).filter((value) => value !== "");
+const timelineValues = TIMELINE_OPTIONS.map(({ value }) => value);
+
+const optionalText = (limit: number) => z._default(z.string().check(z.maxLength(limit)), "");
+
 export const contactSchema = z.object({
-  sender_name: z.string().min(1, "form.errors.nameRequired").max(100, "form.errors.nameTooLong"),
+  sender_name: z
+    .string()
+    .check(
+      z.trim(),
+      z.regex(/^[^\r\n]+$/, "form.errors.nameRequired"),
+      z.maxLength(100, "form.errors.nameTooLong")
+    ),
   sender_email: z
-    .email({ message: "form.errors.emailInvalid" })
-    .min(1, "form.errors.emailRequired"),
-  company: z.string().max(200).optional().default(""),
-  phone: z.string().max(30).optional().default(""),
-  inquiry_type: z.enum(INQUIRY_VALUES, {
-    message: "form.errors.inquiryRequired",
-  }),
-  budget: z.string().max(200).optional().default(""),
-  timeline: z.enum(TIMELINE_VALUES).default(""),
+    .email({ error: "form.errors.emailInvalid" })
+    .check(z.minLength(1, "form.errors.emailRequired")),
+  company: optionalText(200),
+  phone: optionalText(30),
+  inquiry_type: z.enum(inquiryValues, { error: "form.errors.inquiryRequired" }),
+  budget: optionalText(200),
+  timeline: z._default(z.enum(timelineValues), ""),
   message: z
     .string()
-    .min(10, "form.errors.messageTooShort")
-    .max(5000, "form.errors.messageTooLong"),
+    .check(
+      z.trim(),
+      z.minLength(10, "form.errors.messageTooShort"),
+      z.maxLength(5000, "form.errors.messageTooLong")
+    ),
 });
 
 export type ContactFormData = z.infer<typeof contactSchema>;

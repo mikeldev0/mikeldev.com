@@ -1,10 +1,6 @@
 import type { APIRoute } from "astro";
 import { API_CATALOG_PATH } from "../lib/agent-discovery.mjs";
-import {
-  jsonResponse,
-  OPENAPI_MEDIA_TYPE,
-  openApiDocumentForOrigin,
-} from "../lib/public-api.mjs";
+import { jsonResponse, OPENAPI_MEDIA_TYPE, openApiDocumentForOrigin } from "../lib/public-api.mjs";
 
 export const prerender = false;
 

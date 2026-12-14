@@ -13,14 +13,14 @@ export const LEGACY_PROFILE_PATH = "/api/profile";
 export const publicProfile = {
   name: "Mikel Echeverria",
   alternateName: "mikeldev",
-  role: "Full-Stack Developer",
+  role: "Software Engineer | Backend & Full Stack",
   location: {
     city: "Pamplona",
     region: "Navarra",
     country: "ES",
   },
   summary:
-    "Full-Stack Developer working with Laravel (PHP), Vue.js, Nuxt, React and Next.js. Production work includes Nuxt 3 and Vue 3 applications for time tracking, real-time truck fleet management and merchandising e-commerce.",
+    "Mikel Echeverria is a software engineer based in Pamplona, Spain. He builds REST APIs with Python, Django REST Framework and PostgreSQL, and web applications with TypeScript, React and Next.js. At BioDatup, he built agentic AI workflows to analyze clinical trial protocols, validate extracted data and flag discrepancies for review. His other work includes fleet management at Codetec and local AI. He builds Model Context Protocol (MCP) tools for AI agents and designs workflows for public data retrieval and human review of simulated transfers.",
   url: "https://www.mikeldev.com/",
   email: "mikel@mikeldev.com",
   resources: {

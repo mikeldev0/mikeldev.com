@@ -3,11 +3,11 @@ import ThemeToggleIcon from "../icons/ThemeToggleIcon.astro";
 ---
 
 <button
-  class="theme-toggle flex items-center justify-center hover:scale-110 transition-transform ml-1 mr-1 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+  class="theme-toggle flex items-center justify-center motion-safe:hover:scale-110 motion-safe:transition-transform size-11 -mx-2 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
   id="theme-toggle"
   title="Toggles light & dark"
-  aria-label="auto"
-  aria-live="polite"
+  aria-label="Dark mode"
+  aria-pressed="false"
 >
   <ThemeToggleIcon class="size-5" />
 </button>
@@ -40,61 +40,35 @@ import ThemeToggleIcon from "../icons/ThemeToggleIcon.astro";
   const storageKey = "theme";
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  type ViewTransitionDocument = Document & {
-    startViewTransition?: (callback: () => void) => {
-      ready: Promise<void>;
-    };
-  };
+  const button = document.getElementById("theme-toggle");
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  const storedTheme = localStorage.getItem(storageKey);
+  let dark = storedTheme === "dark" || (storedTheme !== "light" && systemTheme.matches);
 
-  const getColorPreference = () => {
-    const storedValue = localStorage.getItem(storageKey);
-    if (storedValue && storedValue !== "system") {
-      return storedValue;
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  };
+  function reflectPreference() {
+    document.documentElement.classList.toggle("dark", dark);
+    button?.setAttribute("aria-pressed", String(dark));
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#191919" : "#faf8f5");
+  }
 
-  const theme = {
-    value: getColorPreference(),
-  };
-
-  const reflectPreference = () => {
-    if (theme.value === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-
-    document.querySelector("#theme-toggle")?.setAttribute("aria-label", theme.value);
-
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute("content", theme.value === "dark" ? "#191919" : "#faf8f5");
-    }
-  };
-
-  const persistPreference = () => {
-    localStorage.setItem(storageKey, theme.value);
+  function togglePreference() {
+    dark = !dark;
+    localStorage.setItem(storageKey, dark ? "dark" : "light");
     reflectPreference();
-  };
+  }
 
-  const getRevealRadius = (x: number, y: number) => {
-    return Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-  };
+  reflectPreference();
+  systemTheme.addEventListener("change", ({ matches }) => {
+    const stored = localStorage.getItem(storageKey);
+    if (stored === "dark" || stored === "light") return;
+    dark = matches;
+    reflectPreference();
+  });
 
-  const togglePreference = () => {
-    theme.value = theme.value === "light" ? "dark" : "light";
-    persistPreference();
-  };
-
-  const onClick = (event: Event) => {
-    const transitionDocument = document as ViewTransitionDocument;
-    const button =
-      event.currentTarget instanceof HTMLElement
-        ? event.currentTarget
-        : document.querySelector("#theme-toggle");
-
-    if (!button || motionQuery.matches || !transitionDocument.startViewTransition) {
+  button?.addEventListener("click", () => {
+    if (motionQuery.matches || !document.startViewTransition) {
       togglePreference();
       return;
     }
@@ -102,8 +76,11 @@ import ThemeToggleIcon from "../icons/ThemeToggleIcon.astro";
     const { left, top, width, height } = button.getBoundingClientRect();
     const x = left + width / 2;
     const y = top + height / 2;
-    const endRadius = getRevealRadius(x, y);
-    const transition = transitionDocument.startViewTransition(togglePreference);
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    const transition = document.startViewTransition(togglePreference);
 
     transition.ready.then(() => {
       document.documentElement.animate(
@@ -117,31 +94,5 @@ import ThemeToggleIcon from "../icons/ThemeToggleIcon.astro";
         }
       );
     });
-  };
-
-  // Set early to prevent flash
-  reflectPreference();
-
-  const init = () => {
-    reflectPreference();
-    const btn = document.querySelector("#theme-toggle");
-    if (btn) {
-      btn.removeEventListener("click", onClick);
-      btn.addEventListener("click", onClick);
-    }
-  };
-
-  document.addEventListener("astro:page-load", init);
-  window.addEventListener("DOMContentLoaded", init);
-
-  // Sync with system changes
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", ({ matches: isDark }) => {
-      const storedValue = localStorage.getItem(storageKey);
-      if (!storedValue || storedValue === "system") {
-        theme.value = isDark ? "dark" : "light";
-        reflectPreference();
-      }
-    });
+  });
 </script>

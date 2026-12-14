@@ -77,7 +77,10 @@ test("llms.txt follows the v2 shape and points agents at Markdown resources", as
   const llms = await readFile(path.join(root, "public/llms.txt"), "utf8");
   const lines = llms.split(/\r?\n/);
   assert.match(lines[0], /^# [^#]/);
-  assert.ok(lines.some((line) => line.startsWith("> ")), "llms.txt needs a summary blockquote");
+  assert.ok(
+    lines.some((line) => line.startsWith("> ")),
+    "llms.txt needs a summary blockquote"
+  );
   assert.match(llms, /## Core profile/);
   assert.match(llms, /https:\/\/www\.mikeldev\.com\/index\.md/);
   assert.match(llms, /## Developer resources/);

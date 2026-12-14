@@ -1,6 +1,6 @@
 # mikeldev
 
-> Official portfolio of Mikel Echeverria, a Full-Stack Developer (Laravel, Vue/Nuxt, React/Next.js) based in Pamplona, Navarra, Spain. Use these resources to evaluate his public professional experience, projects, technical profile, and contact paths.
+> Mikel Echeverria (mikeldev) is a software engineer in Pamplona, Navarra, Spain. He builds backend services and REST APIs with Python, Django and PostgreSQL, and web applications with TypeScript, React and Next.js. He builds tools for AI agents, workflows with human review and privacy-preserving local AI.
 
 ## When to use this site
 
@@ -26,10 +26,17 @@ For machine-to-machine identity and resource discovery, prefer the versioned rea
 - [RFC 9727 API catalog](https://www.mikeldev.com/.well-known/api-catalog): Standard well-known discovery document for the public API endpoint and its descriptions.
 - [AI Catalog](https://www.mikeldev.com/.well-known/ai-catalog.json): ARD 1.0 catalog of machine-oriented artifacts published by mikeldev.com.
 - [Authentication](https://www.mikeldev.com/developers#authentication-and-rate-limits): Public API authentication and rate-limit policy; no API key is required.
-- [Repository agent instructions](https://github.com/mikeldev0/portfolio-dev/blob/main/AGENTS.md): Coding and repository guidance for agents working with the public source.
-- [Portfolio source](https://github.com/mikeldev0/portfolio-dev): Public source repository for mikeldev.com.
+- [Repository agent instructions](https://github.com/mikeldev0/mikeldev.com/blob/main/AGENTS.md): Coding and repository guidance for agents working with the public source.
+- [Portfolio source](https://github.com/mikeldev0/mikeldev.com): Public source repository for mikeldev.com.
 - [XML sitemap](https://www.mikeldev.com/sitemap.xml): Complete list of indexable canonical pages.
 - [robots.txt](https://www.mikeldev.com/robots.txt): Crawler access policy.
+
+## Project evidence
+
+- [Bank Assistant](https://github.com/mikeldev0/bank-assistant): An AI agent proposes simulated transfers for human review and can check their status.
+- [Agent workflows](https://www.mikeldev.com/about.md): Project examples covering public data retrieval, human review and local AI.
+- [JavaScript tools](https://github.com/mikeldev0/proyectosJS): Browser tools and experiments in JavaScript.
+- [WebLLM-local](https://github.com/mikeldev0/WebLLM-local): A chatbot running locally in the browser with WebGPU.
 
 ## Optional
 

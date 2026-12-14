@@ -1,4 +1,5 @@
 ---
+import es from "@public/locales/es.json";
 import Image from "astro/components/Image.astro";
 import AboutMe from "../components/AboutMe.astro";
 import Experiences from "../components/Experiences.astro";
@@ -15,12 +16,12 @@ import Layout from "../layouts/Layout.astro";
 import LocalAiChat from "../components/LocalAiChat.astro";
 import myPhoto from "/public/photo.webp";
 
-const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
+const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "PostgreSQL"];
 ---
 
 <Layout
-  title="mikeldev | Mikel Echeverria - Full-Stack Developer"
-  description="mikeldev es el portafolio profesional de Mikel Echeverria, Desarrollador Full Stack (Laravel, Vue/Nuxt, React/Next.js)."
+  title="Mikel Echeverria | Ingeniero de software backend en Pamplona"
+  description="Mikel Echeverria, ingeniero de software en Pamplona. Desarrollo APIs con Python y Django, aplicaciones web y flujos de trabajo con agentes de IA y MCP."
 >
   <script is:inline>
     if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -41,7 +42,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
               id="hero-avatar-fallback"
               class="size-full rounded-[28px] object-cover object-center shadow-2xl shadow-zinc-900/20 dark:shadow-black/40"
               src={myPhoto}
-              alt="Mikel Echeverria, Desarrollador Full Stack"
+              alt="Mikel Echeverria"
               width="288"
               height="288"
               loading="eager"
@@ -62,7 +63,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
               </span>
             </h1>
             <div
-              class="flex max-w-full items-center gap-x-2.5 text-[11px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400/90 uppercase"
+              class="flex max-w-full items-center gap-x-2.5 text-[11px] font-bold tracking-widest text-emerald-700 dark:text-emerald-400/90 uppercase"
             >
               <span
                 class="hero-availability-dot relative flex h-2 w-2"
@@ -86,7 +87,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
             data-i18n="hero.description"
             data-hero-split
           >
-            Desarrollador Full Stack — Laravel · Vue/Nuxt · React/Next.js
+            {es.hero.description}
           </p>
           <div
             class="flex flex-wrap items-center gap-x-3 gap-y-2"
@@ -100,7 +101,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
                 <>
                   <span
                     role="listitem"
-                    class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--primary)]"
+                    class="text-[11px] font-black uppercase tracking-[0.15em] text-[var(--primary)]"
                   >
                     {skill}
                   </span>
@@ -134,7 +135,7 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
           </div>
         </div>
 
-        <nav class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
+        <nav aria-label="Redes y contacto" class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
           <a
             href="https://m.mikeldev.com/github"
             target="_blank"
@@ -383,7 +384,6 @@ const HEADLINE_SKILLS = ["Laravel (PHP)", "Vue.js", "Nuxt", "React", "Next.js"];
       replayHeroMotion();
     });
 
-    document.addEventListener("astro:after-swap", replayHeroMotion);
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) replayHeroMotion();
     });

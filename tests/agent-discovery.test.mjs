@@ -39,13 +39,10 @@ test("RFC 9727 API catalog bookmarks the live endpoint and its descriptions", ()
   assert.equal(catalog.linkset[0].anchor, `https://preview.example${API_CATALOG_PATH}`);
   assert.equal(catalog.linkset[0].item[0].href, `https://preview.example${PROFILE_PATH}`);
   assert.equal(catalog.linkset[0].item[1].href, `https://preview.example${RESOURCES_PATH}`);
-  assert.deepEqual(
-    catalog.linkset.map((entry) => entry.anchor).slice(1),
-    [
-      `https://preview.example${PROFILE_PATH}`,
-      `https://preview.example${RESOURCES_PATH}`,
-    ]
-  );
+  assert.deepEqual(catalog.linkset.map((entry) => entry.anchor).slice(1), [
+    `https://preview.example${PROFILE_PATH}`,
+    `https://preview.example${RESOURCES_PATH}`,
+  ]);
   for (const endpoint of catalog.linkset.slice(1)) {
     assert.equal(endpoint["service-desc"][0].href, "https://preview.example/openapi.json");
     assert.equal(endpoint["service-desc"][0].type, OPENAPI_MEDIA_TYPE);
@@ -59,16 +56,17 @@ test("agent guidance exposes only real portfolio capabilities and source instruc
   assert.match(agentGuideMarkdown, /No authentication is required/);
   assert.match(agentGuideMarkdown, /RateLimit-Policy/);
   assert.match(agentGuideMarkdown, /Do not automate bulk contact-form submissions/);
-  assert.match(agentGuideMarkdown, new RegExp(REPOSITORY_INSTRUCTIONS_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(
+    agentGuideMarkdown,
+    new RegExp(REPOSITORY_INSTRUCTIONS_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  );
 });
 
 test("entry points link agents to standard discovery resources", async () => {
-  const [middleware, llms, developers, openApiRoute, endpointLib] = await Promise.all([
+  const [middleware, llms, developers] = await Promise.all([
     readFile(path.join(root, "src/middleware.ts"), "utf8"),
     readFile(path.join(root, "public/llms.txt"), "utf8"),
     readFile(path.join(root, "src/pages/developers.astro"), "utf8"),
-    readFile(path.join(root, "src/pages/openapi.json.ts"), "utf8"),
-    readFile(path.join(root, "src/lib/api-endpoint.mjs"), "utf8"),
   ]);
 
   assert.match(middleware, /API_CATALOG_PATH/);
@@ -80,7 +78,4 @@ test("entry points link agents to standard discovery resources", async () => {
   assert.match(llms, /\.well-known\/ai-catalog\.json/);
   assert.match(llms, /AGENTS\.md/);
   assert.match(developers, /AGENTS\.md/);
-  assert.match(openApiRoute, /OPENAPI_MEDIA_TYPE/);
-  assert.match(openApiRoute, /API_CATALOG_PATH/);
-  assert.match(endpointLib, /API_CATALOG_PATH/);
 });

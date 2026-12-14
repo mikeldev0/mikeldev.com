@@ -4,11 +4,11 @@
 
 # Mikel Echeverria Portfolio
 
-[![Astro](https://img.shields.io/badge/Astro-5.18-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+[![Astro](https://img.shields.io/badge/Astro-7-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![pnpm](https://img.shields.io/badge/pnpm-required-f69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io)
 
-Personal portfolio for **Mikel Echeverria**, a Backend & Full Stack Engineer focused on API architecture, scalable systems, intelligent automation, and practical product delivery.
+Personal portfolio for **Mikel Echeverria**, a software engineer based in Pamplona who builds APIs with Python and Django, web applications with TypeScript and React, and privacy-focused AI tools.
 
 [Live site](https://www.mikeldev.com) • [GitHub](https://github.com/mikeldev0) • [LinkedIn](https://www.linkedin.com/in/mikel-echeverria) • [Email](mailto:mikel@mikeldev.com)
 
@@ -16,13 +16,13 @@ Personal portfolio for **Mikel Echeverria**, a Backend & Full Stack Engineer foc
 
 ## Overview
 
-This repository contains a fast, static Astro portfolio designed to communicate professional experience, selected projects, availability, and contact paths without unnecessary marketing noise.
+This repository contains a server-rendered Astro portfolio designed to communicate professional experience, selected projects, availability, and contact paths without unnecessary marketing noise.
 
 The site is built as a personal credibility asset: recruiters, technical leads, teams, and freelance clients should be able to scan what Mikel does, what he has built, and how to contact him quickly.
 
 ## Features
 
-- **Astro static site** with lightweight client scripts only where interactivity is needed.
+- **Astro on Cloudflare Workers** with lightweight client scripts only where interactivity is needed.
 - **Responsive portfolio sections** for hero, experience, projects, about, and footer content.
 - **Internationalization** through local JSON dictionaries for English, Spanish, French, German, and Italian.
 - **Theme controls** with light/dark mode support.
@@ -38,7 +38,7 @@ The site is built as a personal credibility asset: recruiters, technical leads, 
 
 | Area            | Tools                                                 |
 | --------------- | ----------------------------------------------------- |
-| Framework       | Astro 5                                               |
+| Framework       | Astro 7                                               |
 | UI              | Astro components, Tailwind CSS                        |
 | Motion          | CSS transitions and small inline scripts              |
 | Language        | TypeScript                                            |
@@ -49,8 +49,8 @@ The site is built as a personal credibility asset: recruiters, technical leads, 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 20 or later
-- [pnpm](https://pnpm.io/installation)
+- [Node.js](https://nodejs.org) 22.24.0 (see `.node-version`)
+- [pnpm](https://pnpm.io/installation) 11.5.2
 - Git
 
 ### Local Setup
@@ -58,9 +58,9 @@ The site is built as a personal credibility asset: recruiters, technical leads, 
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/mikeldev0/portfolio-dev.git
-cd portfolio-dev
-pnpm install
+git clone https://github.com/mikeldev0/mikeldev.com.git
+cd mikeldev.com
+pnpm install --frozen-lockfile
 ```
 
 Start the development server:
@@ -76,21 +76,13 @@ Open `http://localhost:4321` in your browser.
 
 ## Environment Variables
 
-Create a `.env` file in the project root when you need optional runtime configuration:
+Use [`.env.example`](./.env.example) as a reference. The portfolio runs without credentials. Set only the values you need in a local `.env` file and keep secrets out of version control.
 
-```bash
-VITE_ENABLE_HOLIDAY_EFFECTS=true
-GITHUB_TOKEN=github_pat_or_token
-GITHUB_URL=https://api.github.com/graphql
-```
+- Set `ENABLE_HOLIDAY_EFFECTS=false` to disable seasonal snow and avatar effects.
+- Set `GITHUB_TOKEN` to load pinned repositories. Only override `GITHUB_URL` for a trusted GraphQL endpoint that can receive the token.
+- Contact delivery uses `RESEND_API_KEY`, `RESEND_FROM_EMAIL` and `CONTACT_EMAIL_TO`. Use a verified sender. Configure secrets on the Worker for production. The automated tests do not send email. Local preview can copy development secrets to `dist/server/.dev.vars`. Keep that file private when sharing build artifacts.
 
-| Variable                      | Required | Description                                                                          |
-| ----------------------------- | -------- | ------------------------------------------------------------------------------------ |
-| `VITE_ENABLE_HOLIDAY_EFFECTS` | No       | Set to `false` to disable seasonal snow and holiday avatar effects.                  |
-| `GITHUB_TOKEN`                | No       | Enables fetching pinned GitHub repositories for the projects section.                |
-| `GITHUB_URL`                  | No       | GraphQL endpoint used with `GITHUB_TOKEN`. Usually `https://api.github.com/graphql`. |
-
-Holiday snow is only included in builds generated from December 1 to January 7 and is disabled automatically when the visitor prefers reduced motion.
+Holiday snow is enabled from December 1 to January 7 and is disabled automatically when the visitor prefers reduced motion.
 
 ## Project Structure
 
@@ -110,14 +102,15 @@ Holiday snow is only included in builds generated from December 1 to January 7 a
 
 ## Scripts
 
-| Command             | Description                                  |
-| ------------------- | -------------------------------------------- |
-| `pnpm dev`          | Start the Astro development server.          |
-| `pnpm build`        | Run `astro check` and build the static site. |
-| `pnpm preview`      | Preview the production build locally.        |
-| `pnpm format`       | Format the codebase with Prettier.           |
-| `pnpm format:check` | Check formatting without writing changes.    |
-| `pnpm check`        | Run Astro diagnostics.                       |
+| Command             | Description                                        |
+| ------------------- | -------------------------------------------------- |
+| `pnpm dev`          | Start the Astro development server.                |
+| `pnpm test`         | Run the Node test suite.                           |
+| `pnpm build`        | Run tests, Astro diagnostics and the Worker build. |
+| `pnpm preview`      | Preview the production build locally.              |
+| `pnpm format`       | Format the codebase with Prettier.                 |
+| `pnpm format:check` | Check formatting without writing changes.          |
+| `pnpm check`        | Run Astro diagnostics.                             |
 
 ## Quality Workflow
 
@@ -136,6 +129,8 @@ pnpm build
 
 > [!IMPORTANT]
 > Use `pnpm` for package management and scripts in this repository. Mixing package managers can create lockfile and dependency resolution drift.
+
+After building, start `pnpm preview` and use the printed local URL to verify the running site in another terminal. For example, if it listens on port 4321, run `BASE_URL=http://localhost:4321 pnpm verify:agents`. Omitting `BASE_URL` targets production.
 
 ## CV downloads
 

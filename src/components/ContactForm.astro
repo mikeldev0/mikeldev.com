@@ -10,6 +10,7 @@ import { INQUIRY_OPTIONS, TIMELINE_OPTIONS } from "@/lib/schemas/contact";
         type="text"
         id="sender_name"
         name="sender_name"
+        autocomplete="name"
         required
         maxlength="100"
         class="field-input"
@@ -24,6 +25,7 @@ import { INQUIRY_OPTIONS, TIMELINE_OPTIONS } from "@/lib/schemas/contact";
         type="email"
         id="sender_email"
         name="sender_email"
+        autocomplete="email"
         required
         class="field-input"
         aria-describedby="sender_email-error"
@@ -39,6 +41,7 @@ import { INQUIRY_OPTIONS, TIMELINE_OPTIONS } from "@/lib/schemas/contact";
         type="text"
         id="company"
         name="company"
+        autocomplete="organization"
         maxlength="200"
         class="field-input"
         aria-describedby="company-error"
@@ -52,6 +55,7 @@ import { INQUIRY_OPTIONS, TIMELINE_OPTIONS } from "@/lib/schemas/contact";
         type="tel"
         id="phone"
         name="phone"
+        autocomplete="tel"
         maxlength="30"
         class="field-input"
         aria-describedby="phone-error"
@@ -91,7 +95,8 @@ import { INQUIRY_OPTIONS, TIMELINE_OPTIONS } from "@/lib/schemas/contact";
         name="budget"
         maxlength="200"
         class="field-input"
-        placeholder="e.g. 5.000–10.000 €"
+        placeholder="P. ej., 5.000–10.000 €"
+        data-i18n-placeholder="form.budgetPlaceholder"
         aria-describedby="budget-error"
       />
       <p id="budget-error" class="field-error" role="alert"></p>

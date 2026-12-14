@@ -22,7 +22,7 @@ export const agentMarkdown = {
 
 ## Experience and projects
 
-At BioDatup (October 2025 to October 2026), Mikel worked on a clinical trials platform. He built Django services and React interfaces, designed relational data models and wrote SQL queries.
+At Biodatup (October 2025 to October 2026), Mikel worked on a clinical trials platform. He built Django services and React interfaces, designed relational data models and wrote SQL queries.
 
 At Codetec Servicios Informáticos SL (January–September 2025) he shipped production Nuxt 3, Vue 3 and TypeScript applications: an enterprise time-tracking and clock-in system, a real-time truck fleet management app, and a merchandising e-commerce store with payment gateway integration. Those applications are described in the experience section. The site does not publish client names, screenshots or source repositories for them.
 
@@ -61,7 +61,7 @@ At Codetec Servicios Informáticos SL (January–September 2025) he shipped prod
 
 > ${publicProfile.summary}
 
-At BioDatup, he worked on Django services, React interfaces and relational data models for a clinical trials platform. At Codetec, he delivered time tracking, fleet management and e-commerce applications with Nuxt, Vue and TypeScript.
+At Biodatup, he worked on Django services, React interfaces and relational data models for a clinical trials platform. At Codetec, he delivered time tracking, fleet management and e-commerce applications with Nuxt, Vue and TypeScript.
 
 His open source projects include [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) for querying public datasets, [Bank Assistant](https://github.com/mikeldev0/bank-assistant) for human review of agent proposals and [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) for private, in-browser conversations.
 

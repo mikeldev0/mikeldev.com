@@ -42,13 +42,13 @@
     "about": "Chi sono"
   },
   "about": {
-    "content": "Sono <strong>Mikel Echeverria</strong>, ingegnere del software a Pamplona, in Spagna. Progetto <strong>API con Python e Django</strong> e sviluppo applicazioni web con React e Next.js. In BioDatup ho lavorato a una piattaforma per studi clinici. Collego <strong>agenti IA a strumenti tramite MCP</strong>. Progetto flussi di lavoro in cui gli agenti possono consultare dati e citarne le fonti o proporre azioni da sottoporre a una persona per la revisione."
+    "content": "Sono <strong>Mikel Echeverria</strong>, ingegnere del software a Pamplona, in Spagna. Progetto <strong>API con Python e Django</strong> e sviluppo applicazioni web con React e Next.js. In Biodatup ho lavorato a una piattaforma per studi clinici. Collego <strong>agenti IA a strumenti tramite MCP</strong>. Progetto flussi di lavoro in cui gli agenti possono consultare dati e citarne le fonti o proporre azioni da sottoporre a una persona per la revisione."
   },
   "experience": {
     "moreInfo": "Dettagli",
     "biodatup": {
       "date": "Ott 2025 - Ott 2026",
-      "title": "Software Developer | BioDatup",
+      "title": "Software Developer | Biodatup",
       "description": "Ho sviluppato <strong>flussi di lavoro con agenti IA</strong> per automatizzare l’analisi dei protocolli degli studi clinici, validare i dati estratti e segnalare le incongruenze da verificare. Ho inoltre realizzato servizi con <strong>Django</strong>, interfacce con <strong>React</strong>, modelli di dati relazionali e query SQL per i team clinici e di prodotto."
     },
     "codetec": {
@@ -110,6 +110,7 @@
     "phone": "Telefono",
     "inquiryType": "Tipo di richiesta",
     "budget": "Budget",
+    "budgetPlaceholder": "Ad es. 5.000–10.000 €",
     "timeline": "Scadenza",
     "message": "Messaggio",
     "submit": "Invia messaggio",
@@ -124,9 +125,7 @@
     "timelineASAP": "Il prima possibile",
     "timeline1to3": "1–3 mesi",
     "timeline3to6": "3–6 mesi",
-    "timelineFlexible": "Flessibile"
-  },
-  "form": {
+    "timelineFlexible": "Flessibile",
     "errors": {
       "nameRequired": "Il nome è obbligatorio",
       "nameTooLong": "Il nome è troppo lungo",

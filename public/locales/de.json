@@ -42,13 +42,13 @@
     "about": "Über mich"
   },
   "about": {
-    "content": "Ich bin <strong>Mikel Echeverria</strong>, Softwareentwickler in Pamplona, Spanien. Ich entwickle <strong>APIs mit Python und Django</strong> und Webanwendungen mit React und Next.js. Bei BioDatup habe ich an einer Plattform für klinische Studien mitgearbeitet. Über MCP verbinde ich <strong>KI-Agenten mit Werkzeugen</strong>. Ich entwickle Workflows, in denen Agenten Daten abfragen und Quellen angeben oder eine Aktion zur menschlichen Prüfung vorschlagen."
+    "content": "Ich bin <strong>Mikel Echeverria</strong>, Softwareentwickler in Pamplona, Spanien. Ich entwickle <strong>APIs mit Python und Django</strong> und Webanwendungen mit React und Next.js. Bei Biodatup habe ich an einer Plattform für klinische Studien mitgearbeitet. Über MCP verbinde ich <strong>KI-Agenten mit Werkzeugen</strong>. Ich entwickle Workflows, in denen Agenten Daten abfragen und Quellen angeben oder eine Aktion zur menschlichen Prüfung vorschlagen."
   },
   "experience": {
     "moreInfo": "Details",
     "biodatup": {
       "date": "Okt 2025 - Okt 2026",
-      "title": "Software Developer | BioDatup",
+      "title": "Software Developer | Biodatup",
       "description": "Ich entwickelte <strong>Workflows mit KI-Agenten</strong>, die Prüfpläne klinischer Studien automatisch analysieren, extrahierte Daten validieren und Unstimmigkeiten zur Überprüfung markieren. Außerdem entwickelte ich Backend-Dienste mit <strong>Django</strong>, Benutzeroberflächen mit <strong>React</strong> sowie relationale Datenmodelle und SQL-Abfragen für die klinischen Teams und das Produktteam."
     },
     "codetec": {
@@ -110,6 +110,7 @@
     "phone": "Telefon",
     "inquiryType": "Anfrageart",
     "budget": "Budget",
+    "budgetPlaceholder": "Z. B. 5.000–10.000 €",
     "timeline": "Zeitplan",
     "message": "Nachricht",
     "submit": "Nachricht senden",
@@ -124,9 +125,7 @@
     "timelineASAP": "So bald wie möglich",
     "timeline1to3": "1–3 Monate",
     "timeline3to6": "3–6 Monate",
-    "timelineFlexible": "Flexibel"
-  },
-  "form": {
+    "timelineFlexible": "Flexibel",
     "errors": {
       "nameRequired": "Name ist erforderlich",
       "nameTooLong": "Name ist zu lang",

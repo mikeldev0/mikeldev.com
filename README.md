@@ -142,9 +142,9 @@ One-page Swiss-market PDFs in `public/cvs/`. The homepage CV button uses the ful
 - [Swiss French](./public/cvs/mikel-echeverria-cv-fr-fullstack.pdf)
 - [Swiss Italian](./public/cvs/mikel-echeverria-cv-it-fullstack.pdf)
 
-Also published, without a separate homepage button:
+Also published, without a separate homepage button. Both English filenames serve the same current one-page CV, so older links to the software-developer file still resolve:
 
-- [English, software developer](./public/cvs/mikel-echeverria-cv-en-software-developer.pdf)
+- [English, same current CV](./public/cvs/mikel-echeverria-cv-en-software-developer.pdf)
 - [Spanish, alternate full-stack layout](./public/cvs/mikel-echeverria-cv-es-fullstack-alt.pdf)
 - [German, backend engineer](./public/cvs/mikel-echeverria-cv-de-backend-engineer.pdf)
 - [French, backend engineer](./public/cvs/mikel-echeverria-cv-fr-backend-engineer.pdf)

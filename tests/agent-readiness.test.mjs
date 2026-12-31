@@ -124,7 +124,7 @@ test("custom 404 keeps a real 404 status and points crawlers to recovery resourc
 
 test("layout exposes canonical metadata, Markdown discovery and complete personal identity schema", async () => {
   const layout = await readFile(path.join(root, "src/layouts/Layout.astro"), "utf8");
-  assert.match(layout, /<html lang="es"/);
+  assert.match(layout, /<html lang="en"/);
   assert.match(layout, /rel="canonical"/);
   assert.match(layout, /rel="alternate" type="text\/markdown"/);
   assert.match(layout, /rel="describedby" href="\/llms\.txt"/);

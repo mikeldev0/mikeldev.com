@@ -28,7 +28,7 @@ At Codetec Servicios Informáticos SL (January–September 2025) he shipped prod
 
 ## Public source code
 
-- [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) lets an agent find a public data source, query it and cite the source in its answer. It is published in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b21b648c2f081918189de875c7e7d74) and in the [Claude connector directory](https://claude.ai/directory/connectors/swiss-open-data-mcp).
+- [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp) lets an agent find a public data source, query it and cite the source in its answer. It is listed by Open Data Zürich, showcased by Basel-Stadt, and published in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b21b648c2f081918189de875c7e7d74) and in the [Claude connector directory](https://claude.ai/directory/connectors/swiss-open-data-mcp).
 - [Bank Assistant](https://github.com/mikeldev0/bank-assistant) lets an agent propose a simulated transfer and check its status. A person reviews the proposal and the backend handles authorization.
 - [WebLLM-local](https://github.com/mikeldev0/WebLLM-local) runs a language model in the browser with WebGPU.
 
@@ -78,7 +78,7 @@ His open source projects include [Swiss Open Data MCP](https://github.com/mikeld
 
 The preferred public contact address is [mikel@mikeldev.com](mailto:mikel@mikeldev.com). The portfolio homepage also provides a contact form for professional messages. The form asks for information that helps Mikel understand the request, such as your name, email address, company when relevant, optional telephone number, inquiry type, budget or timing when relevant, and the message itself. Do not submit secrets, passwords, credentials, health information, payment-card data, or other information that is unnecessary for the inquiry.
 
-Good reasons to contact Mikel include software-engineering opportunities, backend or full stack roles, project collaboration, freelance development, technical partnerships, and questions directly related to the work shown in the portfolio. Include enough context to identify the role or project, the expected scope, location or working model when relevant, and a reliable reply address.
+Good reasons to contact Mikel include software-engineering opportunities, MCP and AI agent roles, project collaboration, freelance development, technical partnerships, and questions directly related to the work shown in the portfolio. Include enough context to identify the role or project, the expected scope, location or working model when relevant, and a reliable reply address.
 
 The contact form is an email-delivery convenience rather than a public API. Automated agents should not mass-submit it or use it for unsolicited bulk outreach. When an agent is acting on behalf of a person, it should make the sender and purpose clear. For machine-readable navigation and portfolio context, use /llms.txt, /developers, ${PROFILE_PATH}, and /sitemap.xml instead of the form endpoint.
 

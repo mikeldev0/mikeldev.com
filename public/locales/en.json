@@ -14,13 +14,14 @@
     "snow": "Holiday snowfall"
   },
   "badge": {
-    "available": "Available for work"
+    "available": "Open to MCP & AI agent roles"
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Software engineer specializing in backend systems, web apps and AI agents",
+    "description": "Software Engineer · MCP & AI Agents. Python, Django and TypeScript.",
     "experience": "years building software",
-    "skillsLabel": "Technical skills"
+    "skillsLabel": "Technical skills",
+    "proof": "Listed by Open Data Zürich · Basel-Stadt showcase · Live in ChatGPT and Claude"
   },
   "chat": {
     "launcher": "Ask me",
@@ -84,7 +85,8 @@
   "cta": {
     "contact": "Contact me",
     "viewCv": "View CV",
-    "cvPath": "/cvs/mikel-echeverria-cv-en-fullstack.pdf"
+    "cvPath": "/cvs/mikel-echeverria-cv-en-fullstack.pdf",
+    "tryChatgpt": "Try it in ChatGPT"
   },
   "projectsSection": {
     "demo": "Demo",

@@ -1,5 +1,5 @@
 ---
-import es from "@public/locales/es.json";
+import en from "@public/locales/en.json";
 import Image from "astro/components/Image.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import LanguageSelector from "./LanguageSelector.astro";
@@ -9,22 +9,22 @@ const { showHolidayEffects = false } = Astro.props;
 
 const navItems = [
   {
-    title: "Experiencia",
-    key: "nav.experience",
-    url: "/#experiencia",
-  },
-  {
-    title: "Proyectos",
+    title: "Projects",
     key: "nav.projects",
     url: "/#proyectos",
   },
   {
-    title: "Sobre mí",
+    title: "Experience",
+    key: "nav.experience",
+    url: "/#experiencia",
+  },
+  {
+    title: "About me",
     key: "nav.about",
     url: "/#sobre-mi",
   },
   {
-    title: "Contacto",
+    title: "Contact",
     key: "nav.contact",
     url: "/#contacto",
   },
@@ -80,7 +80,7 @@ const navItems = [
               class="relative size-11 -mx-2 place-items-center rounded-md text-[var(--ink-muted)] hover:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] [&:not([hidden])]:grid"
               aria-controls="holiday-snowfall"
               aria-pressed="false"
-              aria-label={es.holiday.snow}
+              aria-label={en.holiday.snow}
               data-i18n-aria-label="holiday.snow"
             >
               <svg
@@ -99,10 +99,10 @@ const navItems = [
               </svg>
               <span class="snow-tooltip" aria-hidden="true">
                 <span class="snow-tooltip-on" data-i18n="holiday.disableSnow">
-                  {es.holiday.disableSnow}
+                  {en.holiday.disableSnow}
                 </span>
                 <span class="snow-tooltip-off" data-i18n="holiday.enableSnow">
-                  {es.holiday.enableSnow}
+                  {en.holiday.enableSnow}
                 </span>
               </span>
             </button>
@@ -121,9 +121,9 @@ const navItems = [
           aria-labelledby="mobile-menu-open-label"
           class="grid size-11 place-items-center rounded-md text-[var(--ink)] hover:text-[var(--primary)] transition-colors"
         >
-          <span id="mobile-menu-open-label" hidden data-i18n="nav.openMenu">{es.nav.openMenu}</span>
+          <span id="mobile-menu-open-label" hidden data-i18n="nav.openMenu">{en.nav.openMenu}</span>
           <span id="mobile-menu-close-label" hidden data-i18n="nav.closeMenu"
-            >{es.nav.closeMenu}</span
+            >{en.nav.closeMenu}</span
           >
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -137,7 +137,7 @@ const navItems = [
 </header>
 
 <dialog
-  aria-label={es.nav.mobileNavigation}
+  aria-label={en.nav.mobileNavigation}
   data-i18n-aria-label="nav.mobileNavigation"
   id="mobile-nav"
   class="fixed inset-0 m-0 h-full w-full max-h-none max-w-none open:flex flex-col items-center justify-center px-6"

@@ -13,14 +13,14 @@ export const LEGACY_PROFILE_PATH = "/api/profile";
 export const publicProfile = {
   name: "Mikel Echeverria",
   alternateName: "mikeldev",
-  role: "Software Engineer | Backend & Full Stack",
+  role: "Software Engineer · MCP & AI Agents",
   location: {
     city: "Pamplona",
     region: "Navarra",
     country: "ES",
   },
   summary:
-    "Mikel Echeverria is a software engineer based in Pamplona, Spain. He builds REST APIs with Python, Django REST Framework and PostgreSQL, and web applications with TypeScript, React and Next.js. At Biodatup, he built agentic AI workflows to analyze clinical trial protocols, validate extracted data and flag discrepancies for review. His other work includes fleet management at Codetec and local AI. He builds Model Context Protocol (MCP) tools for AI agents and designs workflows for public data retrieval and human review of simulated transfers.",
+    "Mikel Echeverria is a Software Engineer building MCP servers and AI agents with Python, Django and TypeScript. He created Swiss Open Data MCP, live in ChatGPT and the Claude connector directory, listed by Open Data Zürich with a Basel-Stadt showcase. At Biodatup, he built agentic AI workflows to analyze clinical trial protocols, validate extracted data and flag discrepancies for review.",
   url: "https://www.mikeldev.com/",
   email: "mikel@mikeldev.com",
   resources: {

@@ -87,7 +87,7 @@ const structuredData = {
             url: canonicalUrl,
             name: title,
             description,
-            inLanguage: "es",
+            inLanguage: "en",
             mainEntity: { "@id": personId },
             isPartOf: { "@id": websiteId },
           },
@@ -108,7 +108,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
@@ -150,7 +150,7 @@ const structuredData = {
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="mikeldev" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />

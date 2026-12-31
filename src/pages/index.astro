@@ -1,5 +1,5 @@
 ---
-import es from "@public/locales/es.json";
+import en from "@public/locales/en.json";
 import Image from "astro/components/Image.astro";
 import AboutMe from "../components/AboutMe.astro";
 import Experiences from "../components/Experiences.astro";
@@ -16,7 +16,7 @@ import Layout from "../layouts/Layout.astro";
 import LocalAiChat from "../components/LocalAiChat.astro";
 import myPhoto from "/public/photo.webp";
 
-const HEADLINE_SKILLS = ["Python", "Django", "TypeScript", "React", "Next.js", "PostgreSQL"];
+const HEADLINE_SKILLS = ["MCP", "AI Agents", "Python", "Django", "TypeScript", "PostgreSQL"];
 const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://m.mikeldev.com/github", Icon: GitHubIcon },
   { label: "LinkedIn", href: "https://m.mikeldev.com/linkedin", Icon: LinkedInIcon },
@@ -26,8 +26,8 @@ const SOCIAL_LINKS = [
 ---
 
 <Layout
-  title="Mikel Echeverria | Ingeniero de software backend en Pamplona"
-  description="Mikel Echeverria, ingeniero de software en Pamplona. Más de 5 años desarrollando software. Desarrollo APIs con Python y Django, aplicaciones web y flujos de trabajo con agentes de IA y MCP."
+  title="Mikel Echeverria | Software Engineer · MCP & AI Agents"
+  description="Mikel Echeverria, Software Engineer building MCP servers and AI agents with Python, Django and TypeScript. Creator of Swiss Open Data MCP, live in ChatGPT and Claude, listed by Open Data Zürich."
 >
   <script is:inline>
     if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -81,7 +81,7 @@ const SOCIAL_LINKS = [
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               <span data-i18n="badge.available" data-hero-fade="availability">
-                Disponible para trabajar
+                Open to MCP & AI agent roles
               </span>
             </div>
           </div>
@@ -93,19 +93,26 @@ const SOCIAL_LINKS = [
             data-i18n="hero.description"
             data-hero-split
           >
-            {es.hero.description}
+            {en.hero.description}
+          </p>
+          <p
+            class="text-sm font-semibold leading-relaxed text-[var(--ink-muted)]"
+            data-i18n="hero.proof"
+            data-hero-fade="skills"
+          >
+            {en.hero.proof}
           </p>
           <p
             class="flex items-center gap-3 text-base font-medium leading-snug text-[var(--ink-muted)] sm:text-lg"
             data-hero-fade="skills"
           >
             <strong class="text-4xl tracking-tight text-[var(--primary)] sm:text-5xl">5+</strong>
-            <span class="text-balance" data-i18n="hero.experience">{es.hero.experience}</span>
+            <span class="text-balance" data-i18n="hero.experience">{en.hero.experience}</span>
           </p>
           <div
             class="flex flex-wrap items-center gap-x-3 gap-y-2"
             role="list"
-            aria-label="Stack técnico"
+            aria-label="Technical skills"
             data-i18n-aria-label="hero.skillsLabel"
             data-hero-fade="skills"
           >
@@ -128,27 +135,40 @@ const SOCIAL_LINKS = [
           <div class="flex flex-wrap gap-4 pt-2">
             <a
               data-hero-fade="cta"
-              href="/#contacto"
+              href="https://chatgpt.com/plugins/plugin_asdk_app_6b21b648c2f081918189de875c7e7d74"
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center justify-center px-5 py-3.5 text-xs sm:px-8 font-bold uppercase tracking-[0.2em] text-[var(--bg)] bg-[var(--primary)] rounded-full transition-all hover:scale-[1.03] active:scale-[0.97] shadow-lg shadow-[var(--primary-muted)]"
-              data-i18n="cta.contact"
+              data-i18n="cta.tryChatgpt"
             >
-              Contactar
+              Try it in ChatGPT
             </a>
             <a
               data-hero-fade="cta"
-              href="/cvs/mikel-echeverria-cv-es-fullstack.pdf"
+              href="/#contacto"
+              class="inline-flex items-center justify-center px-5 py-3.5 text-xs sm:px-8 font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400 border border-[var(--border)] rounded-full transition-all hover:bg-[var(--surface)]"
+              data-i18n="cta.contact"
+            >
+              Contact me
+            </a>
+            <a
+              data-hero-fade="cta"
+              href="/cvs/mikel-echeverria-cv-en-fullstack.pdf"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center px-5 py-3.5 text-xs sm:px-8 font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400 border border-[var(--border)] rounded-full transition-all hover:bg-[var(--surface)]"
               data-i18n="cta.viewCv"
               data-i18n-href="cta.cvPath"
             >
-              Ver CV
+              View CV
             </a>
           </div>
         </div>
 
-        <nav aria-label="Redes y contacto" class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10">
+        <nav
+          aria-label="Social links and contact"
+          class="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10"
+        >
           {
             SOCIAL_LINKS.map(({ label, href, Icon }) => {
               const external = href.startsWith("https://");
@@ -170,24 +190,24 @@ const SOCIAL_LINKS = [
       </div>
     </SectionContainer>
 
-    <SectionContainer id="experiencia" class="py-24 sm:py-40">
-      <h2
-        class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
-        data-i18n="nav.experience"
-      >
-        Experiencia
-      </h2>
-      <Experiences />
-    </SectionContainer>
-
     <SectionContainer id="proyectos" class="py-24 sm:py-40 lg:py-48">
       <h2
         class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
         data-i18n="nav.projects"
       >
-        Proyectos
+        Projects
       </h2>
       <Projects />
+    </SectionContainer>
+
+    <SectionContainer id="experiencia" class="py-24 sm:py-40">
+      <h2
+        class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
+        data-i18n="nav.experience"
+      >
+        Experience
+      </h2>
+      <Experiences />
     </SectionContainer>
 
     <SectionContainer id="contacto" class="py-24 sm:py-40 lg:py-48">
@@ -195,7 +215,7 @@ const SOCIAL_LINKS = [
         class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
         data-i18n="nav.contact"
       >
-        Contacto
+        Contact
       </h2>
       <ContactForm />
     </SectionContainer>
@@ -205,7 +225,7 @@ const SOCIAL_LINKS = [
         class="text-3xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-100 mb-12"
         data-i18n="nav.about"
       >
-        Sobre mí
+        About me
       </h2>
       <AboutMe />
     </SectionContainer>

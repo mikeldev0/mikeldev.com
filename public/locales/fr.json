@@ -14,13 +14,14 @@
     "snow": "Neige de Noël"
   },
   "badge": {
-    "available": "Disponible pour projets"
+    "available": "Ouvert aux rôles MCP et agents IA"
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Ingénieur logiciel spécialisé en backend, applications web et agents IA",
+    "description": "Ingénieur logiciel · MCP et agents IA. Python, Django et TypeScript.",
     "experience": "ans de développement logiciel",
-    "skillsLabel": "Compétences techniques"
+    "skillsLabel": "Compétences techniques",
+    "proof": "Répertorié par Open Data Zürich · Vitrine de Bâle-Ville · En ligne dans ChatGPT et Claude"
   },
   "chat": {
     "launcher": "Me demander",
@@ -84,7 +85,8 @@
   "cta": {
     "contact": "Contact",
     "viewCv": "Voir CV",
-    "cvPath": "/cvs/mikel-echeverria-cv-fr-fullstack.pdf"
+    "cvPath": "/cvs/mikel-echeverria-cv-fr-fullstack.pdf",
+    "tryChatgpt": "Essayer dans ChatGPT"
   },
   "projectsSection": {
     "demo": "Voir projet",

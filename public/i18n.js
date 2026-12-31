@@ -73,8 +73,7 @@ async function loadLang(lang) {
   window.dispatchEvent(new CustomEvent("languagechange", { detail: { lang } }));
 }
 
-const preferredLanguage =
-  localStorage.getItem("lang") || localStorage.getItem("language") || navigator.language || "es";
+const preferredLanguage = localStorage.getItem("lang") || localStorage.getItem("language") || "en";
 window.initialLanguage = loadLang(preferredLanguage.slice(0, 2).toLowerCase()).catch(() => {
-  // Keep the server-rendered Spanish copy when the locale is unavailable.
+  // Keep the server-rendered English copy when the locale is unavailable.
 });

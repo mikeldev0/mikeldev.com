@@ -14,13 +14,14 @@
     "snow": "Weihnachtsschnee"
   },
   "badge": {
-    "available": "Verfügbar für Projekte"
+    "available": "Offen für MCP- und KI-Agenten-Rollen"
   },
   "hero": {
     "hello": "Mikel Echeverria",
-    "description": "Softwareentwickler für Backend, Webanwendungen und KI-Agenten",
+    "description": "Software Engineer · MCP & KI-Agenten. Python, Django und TypeScript.",
     "experience": "Jahre als Entwickler",
-    "skillsLabel": "Technische Kenntnisse"
+    "skillsLabel": "Technische Kenntnisse",
+    "proof": "Gelistet von Open Data Zürich · Showcase Basel-Stadt · Live in ChatGPT und Claude"
   },
   "chat": {
     "launcher": "Frag mich",
@@ -84,7 +85,8 @@
   "cta": {
     "contact": "Kontakt",
     "viewCv": "CV ansehen",
-    "cvPath": "/cvs/mikel-echeverria-cv-de-fullstack.pdf"
+    "cvPath": "/cvs/mikel-echeverria-cv-de-fullstack.pdf",
+    "tryChatgpt": "In ChatGPT testen"
   },
   "projectsSection": {
     "demo": "Projekt ansehen",

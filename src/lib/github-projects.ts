@@ -5,6 +5,7 @@ export interface Project {
   github?: string;
   image?: string;
   tags: Tag[];
+  extraLinks?: { label: string; href: string }[];
 }
 
 interface Tag {
@@ -59,6 +60,16 @@ const pinnedReposQuery = `
   }
 `;
 
+const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {
+  "mikeldev0/swiss-open-data-mcp": [
+    {
+      label: "ChatGPT",
+      href: "https://chatgpt.com/plugins/plugin_asdk_app_6b21b648c2f081918189de875c7e7d74",
+    },
+    { label: "Claude", href: "https://claude.ai/directory/connectors/swiss-open-data-mcp" },
+  ],
+};
+
 const SHORT_LINKS: Record<string, string> = {
   "mikeldev0/proyectosJS": "https://m.mikeldev.com/proyectos",
   "mikeldev0/woofandwork": "https://m.mikeldev.com/woofandwork",
@@ -71,14 +82,20 @@ function webUrl(value: string | null) {
   return url?.protocol === "https:" || url?.protocol === "http:" ? value : undefined;
 }
 
+const DESCRIPTIONS: Record<string, string> = {
+  "mikeldev0/swiss-open-data-mcp":
+    "Datos públicos suizos en vivo para agentes de IA, con fuentes citadas. Publicado en ChatGPT y en el directorio de conectores de Claude.",
+};
+
 function normalizeRepository(repo: GitHubRepository): Project {
   return {
     title: repo.name,
-    description: repo.description || repo.nameWithOwner,
+    description: DESCRIPTIONS[repo.nameWithOwner] ?? repo.description ?? repo.nameWithOwner,
     github: repo.url,
     link: SHORT_LINKS[repo.nameWithOwner] ?? webUrl(repo.homepageUrl),
     image: webUrl(repo.openGraphImageUrl),
     tags: (repo.languages?.nodes ?? []).filter((tag): tag is Tag => Boolean(tag?.name)),
+    extraLinks: EXTRA_LINKS[repo.nameWithOwner],
   };
 }
 

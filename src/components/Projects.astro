@@ -43,7 +43,7 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
 
 <div id="projects-list" class="flex flex-col gap-y-24">
   {
-    PROJECTS.map(({ title, description, link, github, image, tags }, index) => {
+    PROJECTS.map(({ title, description, link, github, image, tags, extraLinks }, index) => {
       const isInitiallyHidden = index >= visibleProjectCount;
 
       return (
@@ -113,6 +113,17 @@ const hasHiddenProjects = PROJECTS.length > visibleProjectCount;
                   <span class="sr-only">: {title}</span>
                 </a>
               )}
+              {extraLinks?.map(({ label, href }) => (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link -my-2.5 min-h-11 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                >
+                  <span>{label}</span>
+                  <span class="sr-only">: {title}</span>
+                </a>
+              ))}
             </div>
           </div>
         </article>

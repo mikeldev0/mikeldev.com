@@ -33,6 +33,14 @@ test("pinned projects preserve GitHub order and usable results on partial errors
     ["swiss-open-data-mcp", "no-homepage", "proyectosJS"]
   );
   assert.equal(pins[0].link, "https://swissdatamcp.ch");
+  assert.match(pins[0].description, /Publicado en ChatGPT/);
+  assert.deepEqual(pins[0].extraLinks, [
+    {
+      label: "ChatGPT",
+      href: "https://chatgpt.com/plugins/plugin_asdk_app_6b21b648c2f081918189de875c7e7d74",
+    },
+    { label: "Claude", href: "https://claude.ai/directory/connectors/swiss-open-data-mcp" },
+  ]);
   assert.deepEqual(pins[0].tags, []);
   assert.equal(pins[1].link, undefined);
   assert.equal(pins[2].link, "https://m.mikeldev.com/proyectos");
